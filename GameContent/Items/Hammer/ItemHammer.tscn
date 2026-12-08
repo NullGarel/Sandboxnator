@@ -1,10 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://fhg3quattdqn"]
+[gd_scene format=3 uid="uid://fhg3quattdqn"]
 
 [ext_resource type="Script" uid="uid://chnse6wt4p2c8" path="res://GameContent/Items/Hammer/Hammer.cs" id="1_gy555"]
-[ext_resource type="PackedScene" uid="uid://cjbqme7phcnu" path="res://GameContent/Items/Hammer/Assets/hammer.blend" id="1_schmi"]
+[ext_resource type="PackedScene" uid="uid://ccvb6q44erhee" path="res://GameContent/Items/Hammer/Assets/hammer.glb" id="2_r8sfw"]
 
-[node name="ItemHammer" type="Node3D"]
+[node name="ItemHammer" type="Node3D" unique_id=2127367108]
 script = ExtResource("1_gy555")
-animateHand = true
 
-[node name="hammer" parent="." instance=ExtResource("1_schmi")]
+[node name="hammer2" parent="." unique_id=784208351 instance=ExtResource("2_r8sfw")]
