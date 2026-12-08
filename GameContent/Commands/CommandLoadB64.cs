@@ -17,7 +17,7 @@ public class CommandLoadB64 : ChatCommand, IChatCommand
     public CommandLoadB64()
     {
         Name = "loadb64";
-        Description = "Base64 world state deserializer. Usage: !loadb64 <base64>";
+        Description = "Deserializes a base64 string produced by !saveb64; Usage: !loadb64 <base64>";
         Handler = Handle;
     }
 

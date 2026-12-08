@@ -16,7 +16,7 @@ public class CommandSaveB64 : ChatCommand, IChatCommand
     public CommandSaveB64()
     {
         Name = "saveb64";
-        Description = "Base64 world state serializer, saves all buildings as a base64 text.";
+        Description = "Serializes every placeable in the world into a compressed base64 string.";
         Handler = Handle;
     }
 
