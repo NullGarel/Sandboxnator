@@ -4,6 +4,7 @@ using System;
 using Godot;
 using GodotDictionary = Godot.Collections.Dictionary;
 using NullGarel.Sandboxnator.Registry;
+using NullGarel.Util.GodotHelpers;
 namespace NullGarel.Sandboxnator.Item;
 
 /// <summary>
@@ -264,7 +265,10 @@ public partial class Inventory : Node
     {
         Godot.Collections.Array<GodotDictionary> data = [];
         foreach (ItemStack stack in _slots)
-            data.Add(ItemStack.ToDictionary(stack));
+        {
+            // empty slots travel as an empty dictionary.
+            data.Add(stack == null || stack.IsEmpty ? [] : DictPack.Pack(stack));
+        }
         return data;
     }
 
@@ -277,7 +281,10 @@ public partial class Inventory : Node
     public void Deserialize(Godot.Collections.Array<GodotDictionary> slots, int[] bookmarks)
     {
         for (int i = 0; i < SlotCount; i++)
-            _slots[i] = i < slots.Count ? ItemStack.FromDictionary(slots[i]) : null;
+        {
+            ItemStack stack = i < slots.Count ? DictPack.Unpack<ItemStack>(slots[i]) : null;
+            _slots[i] = stack == null || stack.IsEmpty ? null : stack;
+        }
 
         for (int i = 0; i < HotbarSize; i++)
         {

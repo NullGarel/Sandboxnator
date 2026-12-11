@@ -1,6 +1,4 @@
-// CLANKER GENERATED. POTENTIALLY SLOPPY CODE.
-// Generated: 202608231931
-// Agent/model: Claude (Sonnet 5, claude.ai)
+//human reviewed*
 using System;
 using System.Collections;
 using System.Collections.Concurrent;
@@ -124,6 +122,12 @@ public static class DictPack
             case Enum e:
                 // Store enums as their underlying integral value; Unpack re-hydrates them.
                 return Variant.From(Convert.ToInt64(e));
+            // Already Variant-compatible, stored as-is. This MUST come before the IEnumerable
+            // check below - Godot's Dictionary and Array are enumerable too, and would otherwise be
+            // flattened into an array of their entries (and a Dictionary's KeyValuePair entries
+            // have no conversion, so the whole field would be dropped).
+            case Dictionary godotDict: return Variant.From(godotDict);
+            case Array godotArray: return Variant.From(godotArray);
         }
 
         Type valType = val.GetType();
@@ -226,6 +230,14 @@ public static class DictPack
             return Enum.ToObject(underlying, Convert.ToInt64(rawVal));
         }
 
+        // Already the right type, e.g. a Godot Dictionary/Array property. This MUST come before the
+        // nested-DTO check below, otherwise a Dictionary property gets "deserialized" into a brand
+        // new empty Dictionary instance and its content is silently lost.
+        if (underlying.IsInstanceOfType(rawVal))
+        {
+            return rawVal;
+        }
+
         if (rawVal is Dictionary nested && underlying.IsClass && underlying != typeof(string))
         {
             return DeserializeObject(nested, underlying);
@@ -234,11 +246,6 @@ public static class DictPack
         if (rawVal is Array godotArray && typeof(IEnumerable).IsAssignableFrom(underlying) && underlying != typeof(string))
         {
             return ConvertArray(godotArray, underlying);
-        }
-
-        if (underlying.IsInstanceOfType(rawVal))
-        {
-            return rawVal;
         }
 
         return Convert.ChangeType(rawVal, underlying);

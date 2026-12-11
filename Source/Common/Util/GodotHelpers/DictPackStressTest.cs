@@ -1,6 +1,7 @@
 // CLANKER GENERATED. POTENTIALLY SLOPPY CODE.
 // Generated: 202608231521
 // Agent/model: Claude (Sonnet 5, claude.ai)
+// Modified: 202612111900 - Godot collection property tests. Agent/model: Claude Opus 5.5 (Claude Code)
 
 using System;
 using System.Collections.Generic;
@@ -36,6 +37,7 @@ public partial class DictPackStressTest : Node
         RunCollectionTests();
         RunNullableTests();
         RunEdgeCaseTests();
+        RunGodotCollectionTests();
 
         GD.PrintRich(_failed == 0
             ? $"[color=green][b]DictPack stress test done: {_passed}/{_passed + _failed} passed.[/b][/color]"
@@ -260,6 +262,43 @@ public partial class DictPackStressTest : Node
         });
     }
 
+    private void RunGodotCollectionTests()
+    {
+        var original = new GodotCollectionDto
+        {
+            Label = "paint_bubble",
+            Data = new Dictionary
+            {
+                ["ColorIndex"] = 3,
+                ["Nested"] = new Dictionary { ["Deep"] = "yes" },
+            },
+            Values = [1, "two", 3.5f],
+        };
+
+        Check("Godot Dictionary property survives round-trip", () =>
+        {
+            var result = DictPack.Unpack<GodotCollectionDto>(DictPack.Pack(original));
+            return result.Data != null
+                && result.Data.Count == 2
+                && result.Data["ColorIndex"].AsInt32() == 3
+                && result.Data["Nested"].AsGodotDictionary()["Deep"].AsString() == "yes";
+        });
+
+        Check("Godot Array property survives round-trip", () =>
+        {
+            var result = DictPack.Unpack<GodotCollectionDto>(DictPack.Pack(original));
+            return result.Values != null
+                && result.Values.Count == 3
+                && result.Values[1].AsString() == "two";
+        });
+
+        Check("Empty Godot Dictionary property stays empty, not null", () =>
+        {
+            var result = DictPack.Unpack<GodotCollectionDto>(DictPack.Pack(new GodotCollectionDto { Label = "x", Data = [] }));
+            return result.Label == "x" && result.Data != null && result.Data.Count == 0;
+        });
+    }
+
     // ---------------------------------------------------------------
     // Harness
     // ---------------------------------------------------------------
@@ -311,6 +350,13 @@ public partial class DictPackStressTest : Node
         [Key(6)] public Color Tint { get; set; }
         [Key(7)] public Vector2 Position { get; set; }
         [Key(8)] public Vector3 SpawnPoint { get; set; }
+    }
+
+    private class GodotCollectionDto
+    {
+        public string Label { get; set; }
+        public Dictionary Data { get; set; } = [];
+        public Godot.Collections.Array Values { get; set; } = [];
     }
 
     private class EnumDto
