@@ -15,7 +15,7 @@
   ```cs
         /*
     *   202608231454 (YMDHM)
-    *   DISCLAIMER: CLANKER GENERATED. POTENTIALLY SLOPPY CODE.
+    *   DISCLAIMER: CLANKER GENERATED/MODIFIED/ASSISTED. POTENTIALLY SLOPPY CODE.
     *   AGENT: CLAUDE.AI SONNET 5 (whatever you're using)
     */
   ```
@@ -27,7 +27,13 @@
   - Fix bugs, or at least try to
   - Write boilerplate code
   - Fix typos and inconsistencies
-  - use the outputs of `code_extractor.py` to code review it
-  - generate mockup data
-  - structure data models and DTOs
-  - Ocasionally write commit messages (like when editing directly on github and then copilot shows up lol)
+  - Use the outputs of `code_extractor.py` to code review it
+  - Generate mockup data
+  - Structure data models and DTOs
+  - Write commit messages
+  - Implement new features, expand upon existing features, as long as the source of creativity is human-driven.
+
+## Summary
+
+- Creativity, art, documentation, revision -> Human
+- Technical implementations, chores -> AI allowed.
