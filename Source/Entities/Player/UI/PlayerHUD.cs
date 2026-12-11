@@ -12,7 +12,8 @@ public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
 {
     [ExportCategory("Main Controls")]
     [Export] public Control chatRoot;
-    [Export] private Control _hotBar;
+    [Export] private PlayerHotBar _hotBar;
+    [Export] private PlayerInventoryMenu _inventoryMenu;
     [ExportCategory("CrossHair")]
     [Export] private TextureRect _crossHair;
     [Export] private Texture2D _defaultCrosshair;
@@ -29,6 +30,9 @@ public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
 
     public bool IsChatOpen { get; set; }
     public bool IsHudBeingUsed { get; private set; }
+    public bool IsInventoryOpen => _inventoryMenu.Visible;
+
+    private bool _wasMouseCapturedBeforeInventory;
 
     private PlayerInput _playerInput;
     private PlayerInteract _playerInteract;
@@ -46,12 +50,21 @@ public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
         _playerInput.OnUiEscape += () =>
         {
             if (IsChatOpen) return;
+            if (IsInventoryOpen)
+            {
+                CloseInventory();
+                return;
+            }
             //force mouse cursor to show up if it's not there
             if (Input.MouseMode == Input.MouseModeEnum.Captured)
                 Input.MouseMode = Input.MouseModeEnum.Visible;
 
             _escMenu.Visible = !_escMenu.Visible;
         };
+
+        _playerInput.OnToggleInventory += ToggleInventory;
+        _hotBar.OnInventoryButtonPressed += ToggleInventory;
+        _inventoryMenu.OnCloseRequested += CloseInventory;
 
         _playerInput.OnChangeSnapMode += isGrid =>
         {
@@ -63,7 +76,7 @@ public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
     {
         if (!IsMultiplayerAuthority()) return;
 
-        IsHudBeingUsed = IsChatOpen || _escMenu.Visible;
+        IsHudBeingUsed = IsChatOpen || _escMenu.Visible || IsInventoryOpen;
         _crossHair.Texture = _playerInteract.IsFacingInteractable ? _interactionCrosshair : _defaultCrosshair;
     }
 
@@ -73,6 +86,32 @@ public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
         if (!IsInstanceValid(this)) return;
         if (!IsMultiplayerAuthority()) return;
         DisconnectUISignals();
+    }
+
+    public void ToggleInventory()
+    {
+        if (IsInventoryOpen)
+            CloseInventory();
+        else
+            OpenInventory();
+    }
+
+    private void OpenInventory()
+    {
+        if (IsChatOpen || _escMenu.Visible) return;
+
+        _wasMouseCapturedBeforeInventory = Input.MouseMode == Input.MouseModeEnum.Captured;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        _inventoryMenu.Open();
+    }
+
+    private void CloseInventory()
+    {
+        if (!IsInventoryOpen) return;
+
+        _inventoryMenu.Close();
+        if (_wasMouseCapturedBeforeInventory)
+            Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
     public void ConnectUISignals()

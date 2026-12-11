@@ -30,6 +30,8 @@
 [ext_resource type="AudioStream" uid="uid://dsla1gjda3sih" path="res://_ThirdParty/KenneyImpactSounds/Audio/footstep_grass_000.ogg" id="22_2nyvo"]
 [ext_resource type="Script" uid="uid://c80ul7h2jy2em" path="res://Source/Entities/Player/Item/PlayerItemVisuals.cs" id="23_a7eri"]
 [ext_resource type="Script" uid="uid://dglbqu86kjnsr" path="res://Source/Entities/Player/Item/PlayerInteract.cs" id="26_2nyvo"]
+[ext_resource type="PackedScene" path="res://Source/Entities/Player/UI/Inventory/PlayerInventoryMenu.tscn" id="27_invmn"]
+[ext_resource type="PackedScene" path="res://Source/Entities/Player/UI/Inventory/HotbarSlot.tscn" id="28_hbslot"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_jynvv"]
 action = &"sb_ui_enter"
@@ -252,7 +254,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_hnsoe")
 expand_mode = 2
 
-[node name="HotBar" type="Control" parent="HUD" unique_id=1154890998 node_paths=PackedStringArray("_playerItemSync", "_activeItemIcon")]
+[node name="HotBar" type="Control" parent="HUD" unique_id=1154890998 node_paths=PackedStringArray("_playerItemSync", "_activeItemIcon", "_activeItemContainer", "_slotsContainer", "_inventoryButton")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -266,6 +268,10 @@ grow_vertical = 0
 script = ExtResource("3_a5byf")
 _playerItemSync = NodePath("../../ComponentHolder/PlayerItemSync")
 _activeItemIcon = NodePath("MarginContainer/Items/ActiveItemContainer/ItemIconContainer/ItemIconTexture")
+_activeItemContainer = NodePath("MarginContainer/Items/ActiveItemContainer")
+_slotsContainer = NodePath("MarginContainer/Items/Bookmarks")
+_hotbarSlotScene = ExtResource("28_hbslot")
+_inventoryButton = NodePath("MarginContainer/Items/InventoryButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD/HotBar" unique_id=922137773]
 layout_mode = 1
@@ -305,6 +311,16 @@ theme_override_constants/margin_bottom = 4
 [node name="ItemIconTexture" type="TextureRect" parent="HUD/HotBar/MarginContainer/Items/ActiveItemContainer/ItemIconContainer" unique_id=921180231]
 layout_mode = 2
 texture = ExtResource("4_lmeus")
+
+[node name="Bookmarks" type="HBoxContainer" parent="HUD/HotBar/MarginContainer/Items"]
+layout_mode = 2
+
+[node name="InventoryButton" type="Button" parent="HUD/HotBar/MarginContainer/Items"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Inventory (I)"
+text = "INV"
 
 [node name="QuickChatContainer" type="MarginContainer" parent="HUD" unique_id=912504337]
 layout_mode = 1
@@ -448,6 +464,11 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 texture = ExtResource("6_f17go")
 
+[node name="InventoryMenu" parent="HUD" node_paths=PackedStringArray("_playerItemSync") instance=ExtResource("27_invmn")]
+visible = false
+layout_mode = 1
+_playerItemSync = NodePath("../../ComponentHolder/PlayerItemSync")
+
 [node name="Neck" type="Node3D" parent="." unique_id=1084325418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 
@@ -524,7 +545,7 @@ _neck = NodePath("../../Neck")
 _movementStateAnimation = NodePath("../../PlayerModel/ModelAnimator")
 ProfileDataDict = {}
 
-[node name="PlayerHUD" type="Node3D" parent="ComponentHolder" unique_id=736340043 node_paths=PackedStringArray("chatRoot", "_hotBar", "_crossHair", "_escMenu", "_leaveGameBtn", "_settingsBtn", "_alignmentInformationIcon")]
+[node name="PlayerHUD" type="Node3D" parent="ComponentHolder" unique_id=736340043 node_paths=PackedStringArray("chatRoot", "_hotBar", "_crossHair", "_escMenu", "_leaveGameBtn", "_settingsBtn", "_alignmentInformationIcon", "_inventoryMenu")]
 script = ExtResource("13_7hef5")
 chatRoot = NodePath("../../HUD/ChatRoot")
 _hotBar = NodePath("../../HUD/HotBar")
@@ -535,6 +556,7 @@ _escMenu = NodePath("../../HUD/EscMenu")
 _leaveGameBtn = NodePath("../../HUD/EscMenu/MarginContainer/VBoxContainer/LeaveGameBtn")
 _settingsBtn = NodePath("../../HUD/EscMenu/MarginContainer/VBoxContainer/SettingsBtn")
 _alignmentInformationIcon = NodePath("../../HUD/BuildingInfoContainer/AlignmentInfoIcon")
+_inventoryMenu = NodePath("../../HUD/InventoryMenu")
 _gridIcon = ExtResource("6_f17go")
 _snapperIcon = ExtResource("16_2nyvo")
 

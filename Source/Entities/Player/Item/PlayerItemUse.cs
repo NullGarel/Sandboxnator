@@ -1,4 +1,3 @@
-// PlayerItemUse.cs
 using Godot;
 using NullGarel.Sandboxnator.Item;
 using NullGarel.Util.ComponentSystem;
@@ -61,6 +60,7 @@ public partial class PlayerItemUse : AbstractComponent<Player>
 
 		playerInput.UseIncrement += () => playerItemSync.RequestCycleItem(1);
 		playerInput.UseDecrement += () => playerItemSync.RequestCycleItem(-1);
+		playerInput.OnSelectHotbar += playerItemSync.RequestSelectHotbar;
 	}
 
 	public void ClientUse(bool primaryUsage)

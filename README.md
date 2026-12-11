@@ -51,3 +51,5 @@ git clone https://github.com/NullGarel/SandboxnatorReinassanceGodot.git
 The tech stack was: Unity, C# and Mirror
 
 <img src="Assets/Screenshots/screenshot_sandboxnator_legacy_unity.png">
+
+-# This game does not use AI generated "art" or ideas, AI is strictly limited to chores and technical implementations.

@@ -38,7 +38,13 @@ public partial class PlayerItemVisuals : AbstractComponent<Player>
 			model.QueueFree();
 		}
 
-		if (string.IsNullOrEmpty(itemId)) return;
+		if (string.IsNullOrEmpty(itemId))
+		{
+			// empty hand, e.g. the held stack was thrown away from the inventory.
+			_activeItemNode = null;
+			_playerItemUse.SetActiveItem(null);
+			return;
+		}
 
 		ItemData itemResource = GameRegistries.Instance.ItemRegistry.Get(itemId);
 		_activeItemNode = itemResource.ItemScene.Instantiate<BaseItem>();

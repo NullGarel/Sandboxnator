@@ -8,9 +8,11 @@
     - no AI images/sprites/textures
     - no AI audio/music/sfx
     - no AI text dialogs
-  - Generate these .md documentations such as the one you're reading right now, these should be written by humans and reviewed by people made out of flesh and bones.
-- It is disencouraged, but allowed under certain conditions (such as prototyping and boilerplate) to:
-  - Copy and paste AI generated code without modifying or thorouglhy checking as long as you include this crystal clear disclaimer at the top:
+  - Generate these .md documentations such as the one you're reading right now, these should be written by humans and reviewed by people made out of flesh and bones (they can be FORMATTED by AI, but not WRITTEN by AI).
+
+## Grey area
+
+- It is allowed to copy and paste AI generated code and even to use AI agents without modifying or thorouglhy checking as long as you include this crystal clear disclaimer at the top:
 
   ```cs
         /*
@@ -18,6 +20,12 @@
     *   DISCLAIMER: CLANKER GENERATED/MODIFIED/ASSISTED. POTENTIALLY SLOPPY CODE.
     *   AGENT: CLAUDE.AI SONNET 5 (whatever you're using)
     */
+  ```
+
+  - After the AI generated code is reviewed and approved by a human, it is marked with
+
+  ```cs
+    //Human reviewed*  
   ```
 
 ## Aye

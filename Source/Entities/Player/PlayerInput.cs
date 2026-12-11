@@ -2,6 +2,7 @@ using Godot;
 using System;
 using NullGarel.Util.ComponentSystem;
 using NullGarel.Sandboxnator.Registry;
+using NullGarel.Sandboxnator.Item;
 namespace NullGarel.Sandboxnator.Entity;
 
 public partial class PlayerInput : AbstractComponent<Player>
@@ -16,6 +17,7 @@ public partial class PlayerInput : AbstractComponent<Player>
 
     public event Action OnShowChat;
     public event Action OnUiEscape;
+    public event Action OnToggleInventory;
     //Camerevent a
     public event Action OnToggleCursorCapture;
     public Vector2 LookVector { get; private set; }
@@ -33,6 +35,7 @@ public partial class PlayerInput : AbstractComponent<Player>
     public event Action UseIncrement;
     public event Action UseDecrement;
     public event Action Interact;
+    public event Action<int> OnSelectHotbar;
 
     #region "magic strings" and constants
     private const float JoypadSensitivityDenominator = 100.0f;
@@ -40,6 +43,8 @@ public partial class PlayerInput : AbstractComponent<Player>
     private const string ToggleCaptureAction = "toggle_capture";
     private const string UiEscapeAction = "sb_ui_escape";
     private const string ShowChatAction = "sb_ui_show_chat";
+    private const string ToggleInventoryAction = "sb_ui_inventory";
+    private const string HotbarActionPrefix = "hotbar_";
 
     private const string MvJumpAction = "mv_jump";
     private const string SprintAction = "mv_sprint";
@@ -113,6 +118,13 @@ public partial class PlayerInput : AbstractComponent<Player>
         if (Input.IsActionJustPressed(UiEscapeAction))
         {
             OnUiEscape?.Invoke();
+        }
+
+        // works while the inventory is open so the same key closes it, but not while typing (chat, item search...).
+        bool isTyping = _playerHud.IsChatOpen || GetViewport().GuiGetFocusOwner() is LineEdit;
+        if (!isTyping && Input.IsActionJustPressed(ToggleInventoryAction))
+        {
+            OnToggleInventory?.Invoke();
         }
 
     }
@@ -208,6 +220,15 @@ public partial class PlayerInput : AbstractComponent<Player>
         if (Input.IsActionJustPressed(InteractAction))
         {
             Interact?.Invoke();
+        }
+
+        for (int i = 0; i < Inventory.HotbarSize; i++)
+        {
+            //hotbar actions are 1-based to match the keyboard number row.
+            if (Input.IsActionJustPressed(HotbarActionPrefix + (i + 1)))
+            {
+                OnSelectHotbar?.Invoke(i);
+            }
         }
     }
 
