@@ -9,7 +9,7 @@ using NullGarel.Sandboxnator.UI;
 namespace NullGarel.Sandboxnator.Entity;
 
 /// <summary>
-/// Inventory screen (PlayerInventoryMenu.tscn). Lists the 32 slots, lets the player move (drag), bookmark and
+/// Inventory screen (PlayerInventoryMenu.tscn). Lists the 32 slots (1-9 being the hotbar), lets the player move (drag) and
 /// throw away stacks, and opens the creative item picker as an overlay panel.
 /// The layout lives in the scene, this script only fills the lists and wires the buttons.
 /// Every action is a request to the server through <see cref="PlayerItemSync"/>, the UI only mirrors the result.
@@ -102,7 +102,6 @@ public partial class PlayerInventoryMenu : Control
                 if (!_playerItemSync.Inventory.IsSlotEmpty(slot))
                     _playerItemSync.RequestSelectSlot(slot);
             };
-            row.OnBookmarkPressed += _playerItemSync.RequestToggleBookmark;
             row.OnTrashPressed += _playerItemSync.RequestClearSlot;
             row.OnSwapRequested += _playerItemSync.RequestSwapSlots;
 
@@ -138,7 +137,7 @@ public partial class PlayerInventoryMenu : Control
         int selectedSlot = _playerItemSync.CurrentInventoryIndex;
 
         for (int i = 0; i < Inventory.SlotCount; i++)
-            _rows[i].Display(inventory.GetSlot(i), i == selectedSlot, inventory.GetHotbarIndexOfSlot(i));
+            _rows[i].Display(inventory.GetSlot(i), i == selectedSlot);
     }
 
     private void SetCreativePanelVisible(bool visible)

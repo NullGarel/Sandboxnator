@@ -21,7 +21,7 @@ public partial class PlayerItemSync : AbstractComponent<Player>
     public event Action<string> OnItemEquipped;
 
     /// <summary>
-    /// Raised on the owning client whenever its inventory mirror, bookmarks or selected slot change.
+    /// Raised on the owning client whenever its inventory mirror or selected slot change.
     /// </summary>
     public event Action OnInventoryChanged;
 
@@ -94,16 +94,7 @@ public partial class PlayerItemSync : AbstractComponent<Player>
 
     private void SelectFirstAvailableItem()
     {
-        for (int i = 0; i < Inventory.HotbarSize; i++)
-        {
-            int slot = _inventory.GetBookmark(i);
-            if (_inventory.IsSlotEmpty(slot)) continue;
-
-            _inventoryIndex = slot;
-            CurrentItemId = _inventory.GetSlot(slot).ItemId;
-            return;
-        }
-
+        // hotbar slots come first in the inventory, so they get picked first.
         for (int i = 0; i < _inventory.Count; i++)
         {
             ItemStack stack = _inventory.GetSlot(i);
@@ -138,9 +129,6 @@ public partial class PlayerItemSync : AbstractComponent<Player>
 
     public void RequestSelectHotbar(int hotbarIndex)
         => RpcId(1, nameof(ServerBoundRequestSelectHotbar), hotbarIndex);
-
-    public void RequestToggleBookmark(int slot)
-        => RpcId(1, nameof(ServerBoundRequestToggleBookmark), slot);
 
     public void RequestSwapSlots(int a, int b)
         => RpcId(1, nameof(ServerBoundRequestSwapSlots), a, b);
@@ -190,9 +178,6 @@ public partial class PlayerItemSync : AbstractComponent<Player>
         int nextIndex = FindNextHotbarSlot(increment);
 
         if (nextIndex == Inventory.NoSlot)
-            nextIndex = FindNextOccupiedSlot(_inventoryIndex, increment);
-
-        if (nextIndex == Inventory.NoSlot)
             return;
 
         EquipSlot(nextIndex);
@@ -212,19 +197,10 @@ public partial class PlayerItemSync : AbstractComponent<Player>
     {
         if (!IsValidOwnerRequest("select a hotbar slot")) return;
 
-        int slot = _inventory.GetBookmark(hotbarIndex);
-        if (slot == Inventory.NoSlot) return;
+        // the hotbar is the first slots of the inventory. An empty one means an empty hand.
+        if (!Inventory.IsHotbarSlot(hotbarIndex)) return;
 
-        EquipSlot(slot);
-    }
-
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true)]
-    private void ServerBoundRequestToggleBookmark(int slot)
-    {
-        if (!IsValidOwnerRequest("bookmark a slot")) return;
-
-        _inventory.ToggleBookmark(slot);
-        SyncInventoryToOwner();
+        EquipSlot(hotbarIndex);
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true)]
@@ -233,12 +209,9 @@ public partial class PlayerItemSync : AbstractComponent<Player>
         if (!IsValidOwnerRequest("swap slots")) return;
         if (!Inventory.IsValidSlot(a) || !Inventory.IsValidSlot(b)) return;
 
+        // the selection stays on its slot, like a hotbar does: if a different item lands in the
+        // selected slot, that one gets equipped instead.
         _inventory.SwapSlots(a, b);
-
-        // the selection follows the held item, just like bookmarks do.
-        if (_inventoryIndex == a) _inventoryIndex = b;
-        else if (_inventoryIndex == b) _inventoryIndex = a;
-
         RefreshEquippedItem();
     }
 
@@ -298,41 +271,19 @@ public partial class PlayerItemSync : AbstractComponent<Player>
     }
 
     /// <summary>
-    /// Walks the hotbar bookmarks starting from the currently selected one.
+    /// Walks the occupied hotbar slots starting from the selected one. When the selection is outside
+    /// of the hotbar (picked from the inventory menu), it starts from the hotbar's first/last slot.
     /// </summary>
     private int FindNextHotbarSlot(int direction)
     {
         int step = Math.Sign(direction);
-        int current = _inventory.GetHotbarIndexOfSlot(_inventoryIndex);
+        int index = Inventory.IsHotbarSlot(_inventoryIndex)
+            ? _inventoryIndex
+            : step > 0 ? -1 : Inventory.HotbarSize;
 
-        if (current < 0)
-            current = step > 0 ? -1 : Inventory.HotbarSize;
-
-        int index = current;
         for (int i = 0; i < Inventory.HotbarSize; i++)
         {
             index = WrapIndex(index + step, Inventory.HotbarSize);
-            int slot = _inventory.GetBookmark(index);
-
-            if (slot != Inventory.NoSlot && !_inventory.IsSlotEmpty(slot))
-                return slot;
-        }
-
-        return Inventory.NoSlot;
-    }
-
-    private int FindNextOccupiedSlot(int currentIndex, int direction)
-    {
-        int step = Math.Sign(direction);
-
-        if (step == 0)
-            return Inventory.NoSlot;
-
-        int index = currentIndex;
-
-        for (int i = 0; i < _inventory.Count; i++)
-        {
-            index = WrapIndex(index + step, _inventory.Count);
 
             if (!_inventory.IsSlotEmpty(index))
                 return index;
@@ -359,14 +310,14 @@ public partial class PlayerItemSync : AbstractComponent<Player>
             return;
         }
 
-        RpcId(OwnerId, nameof(ClientBoundSyncInventory), _inventory.SerializeSlots(), _inventory.SerializeBookmarks(), _inventoryIndex);
+        RpcId(OwnerId, nameof(ClientBoundSyncInventory), _inventory.SerializeSlots(), _inventoryIndex);
     }
     #endregion
 
     [Rpc(MultiplayerApi.RpcMode.Authority)]
-    private void ClientBoundSyncInventory(Array<Dictionary> slots, int[] bookmarks, int selectedIndex)
+    private void ClientBoundSyncInventory(Array<Dictionary> slots, int selectedIndex)
     {
-        _inventory.Deserialize(slots, bookmarks);
+        _inventory.Deserialize(slots);
         _inventoryIndex = selectedIndex;
         OnInventoryChanged?.Invoke();
     }

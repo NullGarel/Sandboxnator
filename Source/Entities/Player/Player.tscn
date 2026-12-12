@@ -269,7 +269,7 @@ script = ExtResource("3_a5byf")
 _playerItemSync = NodePath("../../ComponentHolder/PlayerItemSync")
 _activeItemIcon = NodePath("MarginContainer/Items/ActiveItemContainer/ItemIconContainer/ItemIconTexture")
 _activeItemContainer = NodePath("MarginContainer/Items/ActiveItemContainer")
-_slotsContainer = NodePath("MarginContainer/Items/Bookmarks")
+_slotsContainer = NodePath("MarginContainer/Items/HotbarSlots")
 _hotbarSlotScene = ExtResource("28_hbslot")
 _inventoryButton = NodePath("MarginContainer/Items/InventoryButton")
 
@@ -312,7 +312,7 @@ theme_override_constants/margin_bottom = 4
 layout_mode = 2
 texture = ExtResource("4_lmeus")
 
-[node name="Bookmarks" type="HBoxContainer" parent="HUD/HotBar/MarginContainer/Items"]
+[node name="HotbarSlots" type="HBoxContainer" parent="HUD/HotBar/MarginContainer/Items"]
 layout_mode = 2
 
 [node name="InventoryButton" type="Button" parent="HUD/HotBar/MarginContainer/Items"]

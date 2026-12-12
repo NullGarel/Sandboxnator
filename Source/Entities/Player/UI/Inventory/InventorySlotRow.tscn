@@ -3,23 +3,22 @@
 [ext_resource type="Script" path="res://Source/Entities/Player/UI/Inventory/InventorySlotRow.cs" id="1_row"]
 [ext_resource type="PackedScene" path="res://Source/Entities/Player/UI/Inventory/ItemSlotRow.tscn" id="2_slot"]
 
-[node name="InventorySlotRow" type="HBoxContainer" node_paths=PackedStringArray("_slotButton", "_bookmarkButton", "_trashButton")]
+[node name="InventorySlotRow" type="HBoxContainer" node_paths=PackedStringArray("_slotButton", "_trashButton", "_hotbarMarker")]
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
 script = ExtResource("1_row")
 _slotButton = NodePath("Slot")
-_bookmarkButton = NodePath("BookmarkButton")
 _trashButton = NodePath("TrashButton")
+_hotbarMarker = NodePath("HotbarMarker")
+
+[node name="HotbarMarker" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+tooltip_text = "Hotbar slot"
+color = Color(1, 0.8, 0.25, 1)
 
 [node name="Slot" parent="." instance=ExtResource("2_slot")]
 layout_mode = 2
-
-[node name="BookmarkButton" type="Button" parent="."]
-custom_minimum_size = Vector2(52, 52)
-layout_mode = 2
-focus_mode = 0
-tooltip_text = "Add to the hotbar"
-text = "+"
 
 [node name="TrashButton" type="Button" parent="."]
 custom_minimum_size = Vector2(52, 52)

@@ -100,7 +100,7 @@ text = "Status"
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Tap: hold item  |  Drag: move  |  + / #: hotbar  |  X: throw away"
+text = "Slots 1-9 are your hotbar  |  Tap: hold item  |  Drag: move  |  X: throw away"
 autowrap_mode = 3
 
 [node name="SlotsScroll" type="ScrollContainer" parent="InventoryPanel/Margin/VBox"]

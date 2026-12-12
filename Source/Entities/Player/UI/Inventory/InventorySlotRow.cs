@@ -5,25 +5,20 @@ using NullGarel.Sandboxnator.Item;
 namespace NullGarel.Sandboxnator.Entity;
 
 /// <summary>
-/// One line of the inventory list (InventorySlotRow.tscn): the slot itself plus its hotbar and trash buttons.
+/// One line of the inventory list (InventorySlotRow.tscn): the slot itself plus its trash button.
 /// </summary>
 public partial class InventorySlotRow : Control
 {
     [Export] private ItemSlotButton _slotButton;
-    [Export] private Button _bookmarkButton;
     [Export] private Button _trashButton;
-
-    [ExportCategory("Texts")]
-    [Export] private string _notBookmarkedText = "+";
     /// <summary>
-    /// {0} is replaced by the hotbar position (1-9).
+    /// Optional, only visible on the rows that are part of the hotbar (slots 1-9).
     /// </summary>
-    [Export] private string _bookmarkedTextFormat = "#{0}";
+    [Export] private Control _hotbarMarker;
 
     public int SlotIndex { get; private set; } = Inventory.NoSlot;
 
     public event Action<int> OnSelectPressed;
-    public event Action<int> OnBookmarkPressed;
     public event Action<int> OnTrashPressed;
     /// <summary>
     /// (from, to) slot indices.
@@ -34,7 +29,6 @@ public partial class InventorySlotRow : Control
     {
         _slotButton.Pressed += () => OnSelectPressed?.Invoke(SlotIndex);
         _slotButton.OnSwapRequested += (from, to) => OnSwapRequested?.Invoke(from, to);
-        _bookmarkButton.Pressed += () => OnBookmarkPressed?.Invoke(SlotIndex);
         _trashButton.Pressed += () => OnTrashPressed?.Invoke(SlotIndex);
     }
 
@@ -44,19 +38,18 @@ public partial class InventorySlotRow : Control
         _slotButton.SlotIndex = slotIndex;
         _slotButton.DragEnabled = true;
         _slotButton.SetSlotNumberText((slotIndex + 1).ToString());
+
+        if (_hotbarMarker != null)
+            _hotbarMarker.Visible = Inventory.IsHotbarSlot(slotIndex);
     }
 
-    /// <param name="hotbarIndex">0-based hotbar position, or -1 when not bookmarked.</param>
-    public void Display(ItemStack stack, bool isSelected, int hotbarIndex)
+    /// <param name="isSelected">Whether this is the selected slot, highlighted even when empty (empty hand).</param>
+    public void Display(ItemStack stack, bool isSelected)
     {
         bool hasItem = stack != null && !stack.IsEmpty;
 
         _slotButton.SetStack(stack);
-        _slotButton.SetSelected(hasItem && isSelected);
-
-        _bookmarkButton.Disabled = !hasItem;
-        _bookmarkButton.Text = hotbarIndex >= 0 ? string.Format(_bookmarkedTextFormat, hotbarIndex + 1) : _notBookmarkedText;
-        _bookmarkButton.TooltipText = hotbarIndex >= 0 ? "Remove from the hotbar" : "Add to the hotbar";
+        _slotButton.SetSelected(isSelected);
         _trashButton.Disabled = !hasItem;
     }
 }

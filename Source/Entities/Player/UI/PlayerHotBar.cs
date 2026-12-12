@@ -7,14 +7,14 @@ using NullGarel.Sandboxnator.UI;
 namespace NullGarel.Sandboxnator.Entity;
 
 /// <summary>
-/// Shows the hotbar bookmarks. Each cell (HotbarSlot.tscn) is a shortcut to an inventory slot, tapping it equips that slot.
+/// Shows the hotbar, which is the first 9 inventory slots. Each cell (HotbarSlot.tscn) shows one, tapping it equips that slot.
 /// </summary>
 public partial class PlayerHotBar : Control
 {
     [Export] private PlayerItemSync _playerItemSync;
     [Export] private TextureRect _activeItemIcon;
     /// <summary>
-    /// Shown only when the held item isn't bookmarked, so there's always feedback of what's in hand.
+    /// Shown only when the held item was picked from outside of the hotbar, so there's always feedback of what's in hand.
     /// </summary>
     [Export] private Control _activeItemContainer;
     /// <summary>
@@ -77,13 +77,11 @@ public partial class PlayerHotBar : Control
 
         for (int i = 0; i < Inventory.HotbarSize; i++)
         {
-            int slot = inventory.GetBookmark(i);
-            _cells[i].SetStack(inventory.GetSlot(slot));
-            _cells[i].SetSelected(slot != Inventory.NoSlot && slot == selectedSlot);
+            _cells[i].SetStack(inventory.GetSlot(i));
+            _cells[i].SetSelected(i == selectedSlot);
         }
 
-        bool heldIsBookmarked = inventory.GetHotbarIndexOfSlot(selectedSlot) >= 0;
-        _activeItemContainer.Visible = !heldIsBookmarked && !string.IsNullOrEmpty(_playerItemSync.CurrentItemId);
+        _activeItemContainer.Visible = !Inventory.IsHotbarSlot(selectedSlot) && !string.IsNullOrEmpty(_playerItemSync.CurrentItemId);
     }
 
     private void UpdateActiveItemIcon(string itemID)

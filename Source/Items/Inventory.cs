@@ -8,21 +8,23 @@ using NullGarel.Util.GodotHelpers;
 namespace NullGarel.Sandboxnator.Item;
 
 /// <summary>
-/// A fixed list of item stacks plus a set of hotbar "bookmarks" that point at slots of this list.
+/// A fixed list of item stacks. The first <see cref="HotbarSize"/> slots are the hotbar (keys 1-9).
 /// The server owns the real data, the owning client receives a mirror of it (see PlayerItemSync).
 /// </summary>
 [GlobalClass]
 public partial class Inventory : Node
 {
     public const int SlotCount = 32;
+    /// <summary>
+    /// Slots 0 to HotbarSize - 1 are the hotbar.
+    /// </summary>
     public const int HotbarSize = 9;
     public const int NoSlot = -1;
 
     private readonly ItemStack[] _slots = new ItemStack[SlotCount];
-    private readonly int[] _bookmarks = new int[HotbarSize];
 
     /// <summary>
-    /// Raised whenever slots or bookmarks change.
+    /// Raised whenever a slot changes.
     /// </summary>
     public event Action OnChanged;
 
@@ -30,20 +32,18 @@ public partial class Inventory : Node
 
     public Inventory()
     {
-        Array.Fill(_bookmarks, NoSlot);
-
-        //starter kit, bookmarked to the hotbar.
+        //starter kit, placed on the hotbar.
         string[] starterItems = ["Hammer", "Compass"];
         for (int i = 0; i < starterItems.Length; i++)
-        {
             _slots[i] = new(starterItems[i], 1);
-            _bookmarks[i] = i;
-        }
     }
 
     #region Slots
     public static bool IsValidSlot(int index)
         => index >= 0 && index < SlotCount;
+
+    public static bool IsHotbarSlot(int index)
+        => index >= 0 && index < HotbarSize;
 
     /// <summary>
     /// Returns the stack at <paramref name="index"/>, or null when it's empty or out of range.
@@ -63,9 +63,6 @@ public partial class Inventory : Node
         if (!IsValidSlot(index)) return;
 
         _slots[index] = stack == null || stack.IsEmpty ? null : stack;
-        if (_slots[index] == null)
-            UnbookmarkSlot(index);
-
         OnChanged?.Invoke();
     }
 
@@ -155,17 +152,14 @@ public partial class Inventory : Node
         stack.Amount -= removed;
 
         if (stack.IsEmpty)
-        {
             _slots[index] = null;
-            UnbookmarkSlot(index);
-        }
 
         OnChanged?.Invoke();
         return removed;
     }
 
     /// <summary>
-    /// Swaps two slots. Bookmarks follow the items they were pointing at.
+    /// Swaps two slots, e.g. to move an item in or out of the hotbar.
     /// </summary>
     public void SwapSlots(int a, int b)
     {
@@ -173,7 +167,6 @@ public partial class Inventory : Node
             return;
 
         (_slots[a], _slots[b]) = (_slots[b], _slots[a]);
-        RemapBookmarks(slot => slot == a ? b : slot == b ? a : slot);
         OnChanged?.Invoke();
     }
 
@@ -184,79 +177,6 @@ public partial class Inventory : Node
 
         string name = GameRegistries.Instance.ItemRegistry.Get(itemId).ItemName;
         return string.IsNullOrEmpty(name) ? itemId : name;
-    }
-    #endregion
-
-    #region Hotbar bookmarks
-    /// <summary>
-    /// Returns the inventory slot referenced by a hotbar position, or <see cref="NoSlot"/>.
-    /// </summary>
-    public int GetBookmark(int hotbarIndex)
-        => hotbarIndex >= 0 && hotbarIndex < HotbarSize ? _bookmarks[hotbarIndex] : NoSlot;
-
-    /// <summary>
-    /// Returns the hotbar position referencing a slot, or -1 if the slot isn't bookmarked.
-    /// </summary>
-    public int GetHotbarIndexOfSlot(int slot)
-        => Array.IndexOf(_bookmarks, slot);
-
-    public void SetBookmark(int hotbarIndex, int slot)
-    {
-        if (hotbarIndex < 0 || hotbarIndex >= HotbarSize)
-            return;
-
-        if (!IsValidSlot(slot) || IsSlotEmpty(slot))
-            slot = NoSlot;
-
-        //a slot can only be bookmarked once.
-        if (slot != NoSlot)
-            UnbookmarkSlot(slot, notify: false);
-
-        _bookmarks[hotbarIndex] = slot;
-        OnChanged?.Invoke();
-    }
-
-    /// <summary>
-    /// Bookmarks a slot in the first free hotbar position, or removes it from the hotbar if already bookmarked.
-    /// </summary>
-    public void ToggleBookmark(int slot)
-    {
-        if (!IsValidSlot(slot))
-            return;
-
-        int hotbarIndex = GetHotbarIndexOfSlot(slot);
-        if (hotbarIndex >= 0)
-        {
-            SetBookmark(hotbarIndex, NoSlot);
-            return;
-        }
-
-        int freeIndex = Array.IndexOf(_bookmarks, NoSlot);
-        if (freeIndex >= 0)
-            SetBookmark(freeIndex, slot);
-    }
-
-    private void UnbookmarkSlot(int slot, bool notify = true)
-    {
-        bool changed = false;
-        for (int i = 0; i < HotbarSize; i++)
-        {
-            if (_bookmarks[i] != slot) continue;
-            _bookmarks[i] = NoSlot;
-            changed = true;
-        }
-
-        if (changed && notify)
-            OnChanged?.Invoke();
-    }
-
-    private void RemapBookmarks(Func<int, int> map)
-    {
-        for (int i = 0; i < HotbarSize; i++)
-        {
-            if (_bookmarks[i] != NoSlot)
-                _bookmarks[i] = map(_bookmarks[i]);
-        }
     }
     #endregion
 
@@ -272,24 +192,15 @@ public partial class Inventory : Node
         return data;
     }
 
-    public int[] SerializeBookmarks()
-        => [.. _bookmarks];
-
     /// <summary>
     /// Replaces the whole content of this inventory, used by clients to mirror the server's inventory.
     /// </summary>
-    public void Deserialize(Godot.Collections.Array<GodotDictionary> slots, int[] bookmarks)
+    public void Deserialize(Godot.Collections.Array<GodotDictionary> slots)
     {
         for (int i = 0; i < SlotCount; i++)
         {
             ItemStack stack = i < slots.Count ? DictPack.Unpack<ItemStack>(slots[i]) : null;
             _slots[i] = stack == null || stack.IsEmpty ? null : stack;
-        }
-
-        for (int i = 0; i < HotbarSize; i++)
-        {
-            int slot = bookmarks != null && i < bookmarks.Length ? bookmarks[i] : NoSlot;
-            _bookmarks[i] = IsValidSlot(slot) ? slot : NoSlot;
         }
 
         OnChanged?.Invoke();
