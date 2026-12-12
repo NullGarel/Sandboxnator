@@ -33,7 +33,7 @@ public partial class Inventory : Node
         Array.Fill(_bookmarks, NoSlot);
 
         //starter kit, bookmarked to the hotbar.
-        string[] starterItems = ["Hammer", "SmoothCube", "PaintBubble", "Door", "Compass"];
+        string[] starterItems = ["Hammer", "Compass"];
         for (int i = 0; i < starterItems.Length; i++)
         {
             _slots[i] = new(starterItems[i], 1);

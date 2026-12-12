@@ -6,9 +6,9 @@
 
 - [x] - **Fix entity placement sounds:** Decouple audio from block instantiation so joining players don't get their ears abused by all existing world blocks play placement sounds when loading.
   - [ ] - Note: sound still need to be synced via network\*
-  - [ ] - **Split RGBall into individual dyes:** Replace the monolithic RGBall item with individual color items (e.g., "Red Paint Bucket", "Magenta Paint Bucket").
+  - [x] - **Split RGBall into individual dyes:** Replace the monolithic RGBall item with individual color items (e.g., "Red Paint Bucket", "Magenta Paint Bucket").
     - Note: The individual dyes should not be new scripts, they should be different item resources for each color sharing the same base.
-  - [ ] - **Helper for registering dyes:** It would also be nice to add a custom way to add dyes via `GameRegistries` so each dye would receive their respective items, procedurally generated textures and colors.
+  - [x] - **Helper for registering dyes:** It would also be nice to add a custom way to add dyes via `GameRegistries` so each dye would receive their respective items, procedurally generated textures and colors.
 
 - [x] - **Implement inventory system:**
   - [x] - **Structure:** 32-slot list of item stacks (Data: `ItemID`, `Amount`). Max stack: 96 (stackable), 1 (non-stackable).
@@ -25,8 +25,8 @@
 - [ ] - Fix naming discrepancy of "Placing" and "Placeable".
 - [x] - Fix player instance race condition on join XXXXXX \*seems to be fixed, needs further stress testing.
 - [x] - Have an organized way to synchronize data via Godot's `MultiplayerSynchronizer`.
-- [ ] - Implement full world state serialization (buildings, players, entities, items) to support saving and sharing world files.
-- [ ] - Implement the ability for items to store their own custom data that goes beyond just its ID.
+- [ongoing] - Implement full world state serialization (buildings, players, entities, items) to support saving and sharing world files.
+- [x] - Implement the ability for items to store their own custom data that goes beyond just its ID.
 - [ ] - Build a data-driven system or an editor tool to allow for easier creation of PlacingItems, currently, you need to define three different assets in order to add a single new building item to the game:
 **currently, the basics are:**
   - `PlaceableItemData` : `ItemData` : `Resource` - the item that will be in the registry.

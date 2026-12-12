@@ -25,6 +25,7 @@ public partial class GameRegistries : Singleton<GameRegistries>
     public Registry<PlayerFaceData> PlayerFaceRegistry { get; set; } = new();
     public Registry<ChatCommand> CommandRegistry { get; set; } = new();
     public Registry<PackedScene> PlaceableRegistry { get; set; } = new();
+    public Registry<DyeItemData> DyeRegistry { get; set; } = new();
 
     //ingame settings
     private GameSettingsData _settingsData = new();
@@ -94,6 +95,27 @@ public partial class GameRegistries : Singleton<GameRegistries>
         commandRegistryManager.Register();
         PlayerFaceRegistryManager playerFaceRegistryManager = new();
         playerFaceRegistryManager.Register();
+        DyeRegistryManager dyeRegistryManager = new();
+        dyeRegistryManager.Register();
+    }
+
+    /// <summary>
+    /// Registers a dye as its own item, built from <see cref="GameContentDatabase.DyeTemplate"/>
+    /// with a generated icon. The item ends up in both <see cref="ItemRegistry"/> and <see cref="DyeRegistry"/>.
+    /// </summary>
+    public DyeItemData RegisterDye(string itemId, string itemName, Color color)
+    {
+        DyeItemData dye = ContentDatabase.DyeTemplate.CreateVariant(
+            itemId,
+            itemName,
+            color,
+            DyeRegistryManager.GenerateIcon(color)
+        );
+
+        NcLogger.Log($"Registering dye {itemId} ({color.ToHtml(false)})", NcLogger.LogType.Register);
+        ItemRegistry.Register(itemId, dye);
+        DyeRegistry.Register(itemId, dye);
+        return dye;
     }
 
 }

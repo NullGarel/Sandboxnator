@@ -9,12 +9,12 @@ public partial class ItemData : Resource
 {
     [ExportCategory("Basic properties")]
     [Export] public PackedScene ItemScene { get; private set; }
-    [Export] public string ItemId { get; private set; }
+    [Export] public string ItemId { get; protected set; }
 
     [ExportCategory("Visual information")]
-    [Export] public Texture2D ItemIcon { get; private set; }
+    [Export] public Texture2D ItemIcon { get; protected set; }
     [Export] public bool AnimateHand { get; private set; } = true;
-    [Export] public string ItemName { get; private set; }
+    [Export] public string ItemName { get; protected set; }
 
     [ExportCategory("Inventory properties")]
     [Export] public int MaxStackSize { get; private set; } = 96;
