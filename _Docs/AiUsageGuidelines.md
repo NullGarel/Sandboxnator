@@ -10,6 +10,26 @@
     - no AI text dialogs
   - Generate these .md documentations such as the one you're reading right now, these should be written by humans and reviewed by people made out of flesh and bones (they can be FORMATTED by AI, but not WRITTEN by AI).
 
+## Grey area
+
+- Provisory lazily copy pasted AI generated workarounds were marked with:
+
+  ```cs
+        /*
+    *   202608231454 (YMDHM)
+    *   DISCLAIMER: CLANKER GENERATED/MODIFIED/ASSISTED. POTENTIALLY SLOPPY CODE.
+    *   AGENT: CLAUDE.AI SONNET 5 (whatever you're using)
+    */
+  ```
+
+  - And after those same lazily copypasted AI workarounds were carefully read and analyzed:
+
+  ```cs
+    //Human reviewed*  
+  ```
+
+  - If they were edited by a human, the top comment was entirely removed.
+
 ## Aye
 
 - It is allowed to use LLMs to:
