@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bv0c7lrf15lmu" path="res://Source/Entities/Buildings/Placeable.cs" id="1_lrkqx"]
 [ext_resource type="PackedScene" uid="uid://dt7f7iern17j1" path="res://Source/Entities/Buildings/Snapper.tscn" id="3_jxyuh"]
-[ext_resource type="Script" uid="uid://e34gkmm62lfj" path="res://Source/Common/ComponentSystem/ComponentHolder.cs" id="4_peig7"]
+[ext_resource type="Script" uid="uid://e34gkmm62lfj" path="res://addons/NullGarelUtils/Util/ComponentSystem/ComponentHolder.cs" id="4_peig7"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0od6p"]
 properties/0/path = NodePath(".:position")
