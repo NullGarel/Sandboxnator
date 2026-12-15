@@ -39,6 +39,7 @@
     - PreviewMesh(MeshInstance3D) - the "ghost" that shows where the building will be placed
     - PreviewCollider(Area3D) `PreviewCollider.cs` - to check whether or not the building is overlapping and should or not be placed.
   - `PlacedCube.tscn` `_BasePlaced`
+- [ ] - Separate the utils from the project and make it into a reusable addon
 
 ---
 
