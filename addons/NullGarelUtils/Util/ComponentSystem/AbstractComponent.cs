@@ -3,7 +3,7 @@ using NullGarel.Util.Log;
 namespace NullGarel.Util.ComponentSystem;
 
 [GodotClassName(nameof(AbstractComponent<T>))]
-[Icon("res://Assets/Textures/Components/component.png")]
+[Icon("res://addons/NullGarelUtils/Icons/Components/component.png")]
 public abstract partial class AbstractComponent<T> : Node, IComponent where T : Node
 {
     public T ComponentParent { get; private set; }
