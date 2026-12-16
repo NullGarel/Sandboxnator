@@ -50,9 +50,7 @@ git submodule update --recursive --remote
 
 ## Legacy Version (R.I.P) [2022-2022]
 
-- First ever multiplayer sandboxnator game whose source code was lost ~~but~~ even to God. (absolute lost media, I f---ed up so bad before learning git to backup my stuff :C )
+- First ever multiplayer sandboxnator game I made
 The tech stack was: Unity, C# and Mirror
 
 <img src="Assets/Screenshots/screenshot_sandboxnator_legacy_unity.png">
-
--# This game does not use AI generated "art" or ideas, AI is strictly limited to chores and technical implementations. (also know as lazy workarounds)
