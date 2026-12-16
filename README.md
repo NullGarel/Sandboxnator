@@ -37,7 +37,13 @@
 Clone the repository:
 
 ```bash
-git clone https://github.com/NullGarel/SandboxnatorReinassanceGodot.git
+git clone --recurse-submodules https://github.com/NullGarel/SandboxnatorReinassanceGodot.git
+```
+
+Update submodules so the NullGarelUtils dependency is up to date:
+
+```bash
+git submodule update --recursive --remote
 ```
 
 - License TLDR; do anything you want as long as you credit me and it's not commercial.
