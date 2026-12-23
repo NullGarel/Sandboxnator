@@ -15,8 +15,8 @@
   - [x] - **Hotbar:** Acts as a "bookmarks" system referencing inventory slots rather than a fixed grid.
   - [x] - **UI/UX:** Grocery-list layout (1x32) or spreadsheet layout (4x8) with built-in sorting (Name, ID, Quantity). Mobile-friendly.
   - [x] - **Creative Mode:** Add a item picker menu to select any item from the registry and inject it into the inventory. Works similarly to that old minecraft too many items mod.
-  - [ ] - Make some stackable items consumable (like building blocks and paint bubbles)
-  - [ ] - Make the inventory UI look nicer and more user friendly, consistent with other in-game menus.
+  - [x] - Make some stackable items consumable (like building blocks and paint bubbles)
+  - [x] - Make the inventory UI look nicer and more user friendly, consistent with other in-game menus.
 
 ---
 
