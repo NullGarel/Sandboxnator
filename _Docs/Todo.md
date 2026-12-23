@@ -16,13 +16,13 @@
   - [x] - **UI/UX:** Grocery-list layout (1x32) or spreadsheet layout (4x8) with built-in sorting (Name, ID, Quantity). Mobile-friendly.
   - [x] - **Creative Mode:** Add a item picker menu to select any item from the registry and inject it into the inventory. Works similarly to that old minecraft too many items mod.
   - [ ] - Make some stackable items consumable (like building blocks and paint bubbles)
-  - [ ] - Make the inventory UI look nicer and more user friendly.
+  - [ ] - Make the inventory UI look nicer and more user friendly, consistent with other in-game menus.
 
 ---
 
 ## Technical aspects
 
-- [ ] - Fix naming discrepancy of "Placing" and "Placeable".
+- [ ] - Fix naming discrepancy of "Placing" and "Placeable", favouring the "Placeable".
 - [x] - Fix player instance race condition on join XXXXXX \*seems to be fixed, needs further stress testing.
 - [x] - Have an organized way to synchronize data via Godot's `MultiplayerSynchronizer`.
 - [ongoing] - Implement full world state serialization (buildings, players, entities, items) to support saving and sharing world files.
@@ -47,9 +47,9 @@
 
 - [ ] - Finish the settings menu.
   - [x] - Controls
-    - [ ] - Add a way to change keybinds
+    - [ ] - Add a way to change keybinds in-game
   - [x] - Graphics
-  - [ ] - Audio
+  - [ ] - Audio settings
 
 - [x] - Add a persistent "recent chat messages" overlay so opening the full chat isn't required to read messages.
   - [x] - Make the most recent message fade after some time in function of the length of the message

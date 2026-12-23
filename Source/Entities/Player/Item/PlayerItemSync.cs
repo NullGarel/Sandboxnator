@@ -240,6 +240,22 @@ public partial class PlayerItemSync : AbstractComponent<Player>
         RefreshEquippedItem();
     }
 
+    /*
+    *   202612231530 (YMDHM)
+    *   DISCLAIMER: CLANKER GENERATED/MODIFIED/ASSISTED. POTENTIALLY SLOPPY CODE.
+    *   AGENT: CLAUDE CODE OPUS 5.6
+    */
+    /// <summary>
+    /// Takes one item from the selected stack. Not an RPC on purpose: only the server decides when something is consumed.
+    /// </summary>
+    public void ConsumeCurrentItem()
+    {
+        if (!Multiplayer.IsServer()) return;
+
+        _inventory.RemoveFromSlot(_inventoryIndex, 1);
+        RefreshEquippedItem();
+    }
+
     /// <summary>
     /// Re-equips the selected slot if its item changed, otherwise only syncs the inventory to its owner.
     /// </summary>

@@ -19,9 +19,10 @@ public partial class BaseItem : Node3D
 	/// Called on the server-side to validate and process item usage.
 	/// </summary>
 	/// <param name="args"></param>
-	public virtual void UseItem(ItemUsageArgs args)
+	/// <returns>Whether the usage had an effect, consumable items are only spent when it did.</returns>
+	public virtual bool UseItem(ItemUsageArgs args)
 	{
-
+		return false;
 	}
 
 	/// <summary>

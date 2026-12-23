@@ -133,16 +133,30 @@ public partial class ItemSlotButton : Button
 
     public override bool _CanDropData(Vector2 atPosition, Variant data)
     {
-        return DragEnabled
-            && data.VariantType == Variant.Type.Dictionary
-            && data.AsGodotDictionary().ContainsKey(DragSlotKey);
+        return DragEnabled && TryGetDraggedSlot(data, out _);
     }
 
     public override void _DropData(Vector2 atPosition, Variant data)
     {
-        int fromSlot = data.AsGodotDictionary()[DragSlotKey].AsInt32();
-        if (fromSlot != SlotIndex)
+        if (TryGetDraggedSlot(data, out int fromSlot) && fromSlot != SlotIndex)
             OnSwapRequested?.Invoke(fromSlot, SlotIndex);
+    }
+
+    /// <summary>
+    /// Reads the slot index out of a drag started by <see cref="_GetDragData"/>, for anything a slot can be dropped onto.
+    /// </summary>
+    public static bool TryGetDraggedSlot(Variant data, out int slot)
+    {
+        slot = Inventory.NoSlot;
+        if (data.VariantType != Variant.Type.Dictionary)
+            return false;
+
+        Dictionary dragData = data.AsGodotDictionary();
+        if (!dragData.ContainsKey(DragSlotKey))
+            return false;
+
+        slot = dragData[DragSlotKey].AsInt32();
+        return true;
     }
     #endregion
 }

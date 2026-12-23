@@ -85,6 +85,15 @@ public partial class PlayerItemUse : AbstractComponent<Player>
 			return;
 		}
 
+		// the held item id is replicated by the owning client, so it's only trusted if the server's inventory agrees.
+		PlayerItemSync playerItemSync = GetComponent<PlayerItemSync>();
+		ItemData usedItemData = _item.itemData;
+		if (playerItemSync.CurrentItemStack?.ItemId != usedItemData.ItemId)
+		{
+			NcLogger.Log($"{playerId} tried to use '{usedItemData.ItemId}', which is not in their selected slot", NcLogger.LogType.Warn);
+			return;
+		}
+
 		//note to myself: synchronize raycast position and rotation via network, and also desiredrotation
 		ItemUsageArgs args = new()
 		{
@@ -95,13 +104,17 @@ public partial class PlayerItemUse : AbstractComponent<Player>
 			Normal = rayCast.GetCollisionNormal()
 		};
 
-		_item.UseItem(args);
+		bool wasUsed = _item.UseItem(args);
 		Rpc(nameof(ClientBoundConfirmItemUsage));
+
+		// using up the last one empties the hand, _item may be null from here on.
+		if (wasUsed && usedItemData.IsConsumable)
+			playerItemSync.ConsumeCurrentItem();
 
 		_canUseItem = false;
 
 		SceneTreeTimer coolDownTimer =
-			GetTree().CreateTimer(_item.itemData.UsageCooldown);
+			GetTree().CreateTimer(usedItemData.UsageCooldown);
 
 		coolDownTimer.Timeout += () => _canUseItem = true;
 	}

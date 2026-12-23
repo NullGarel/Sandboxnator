@@ -16,4 +16,5 @@ ItemScene = ExtResource("3_qmwnb")
 ItemId = "SmoothCube"
 ItemIcon = ExtResource("2_77hqi")
 ItemName = "Smooth Cube"
+IsConsumable = true
 metadata/_custom_type_script = "uid://cnb6qwfwd4ofm"

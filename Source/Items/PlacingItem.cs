@@ -68,10 +68,10 @@ public partial class PlacingItem : BaseItem
 	}
 
 	//Server side
-	public override void UseItem(ItemUsageArgs args)
+	public override bool UseItem(ItemUsageArgs args)
 	{
 		PlayerInput playerInput = ItemUser.GetComponent<PlayerInput>();
-		if (!ItemUser.isUseValid) return;
+		if (!ItemUser.isUseValid) return false;
 
 		var spawnData = new PlaceableSpawnData
 		{
@@ -81,7 +81,10 @@ public partial class PlacingItem : BaseItem
 		};
 
 		Node spawned = SandboxnatorMain.World.PlaceableSpawner.Spawn(DictPack.Pack(spawnData));
+		if (spawned == null) return false;
+
 		PlayPlacingSound(spawnData.Position);
+		return true;
 	}
 
 	private void PlayPlacingSound(Vector3 placementPosition)

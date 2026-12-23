@@ -14,4 +14,5 @@ ItemScene = ExtResource("2_2dho3")
 ItemId = "Cone"
 ItemIcon = ExtResource("1_2dho3")
 ItemName = "Cone"
+IsConsumable = true
 metadata/_custom_type_script = "uid://cnb6qwfwd4ofm"

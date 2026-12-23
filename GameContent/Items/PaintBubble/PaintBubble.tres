@@ -10,5 +10,6 @@ ItemScene = ExtResource("2_yfovi")
 ItemId = "DyeTemplate"
 ItemIcon = ExtResource("1_8iojf")
 ItemName = "Paint Bubble"
+IsConsumable = true
 RaycastReachMultiplier = 2.0
 UsageCooldown = 0.061

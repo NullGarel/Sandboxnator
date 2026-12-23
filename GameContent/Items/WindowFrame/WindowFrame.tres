@@ -14,4 +14,5 @@ ItemScene = ExtResource("2_cbjdx")
 ItemId = "WindowFrame"
 ItemIcon = ExtResource("1_bvvvu")
 ItemName = "Window Frame"
+IsConsumable = true
 metadata/_custom_type_script = "uid://cnb6qwfwd4ofm"

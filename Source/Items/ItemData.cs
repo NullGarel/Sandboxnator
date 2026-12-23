@@ -19,6 +19,10 @@ public partial class ItemData : Resource
     [ExportCategory("Inventory properties")]
     [Export] public int MaxStackSize { get; private set; } = 96;
     public bool IsStackable { get => MaxStackSize > 1; }
+    /// <summary>
+    /// Whether each successful use takes one item from the held stack, see <see cref="BaseItem.UseItem"/>.
+    /// </summary>
+    [Export] public bool IsConsumable { get; protected set; }
 
     [ExportCategory("Usage parameters")]
     [Export] public float RaycastReachMultiplier { get; private set; } = 1;

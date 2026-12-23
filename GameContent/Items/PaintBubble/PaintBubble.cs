@@ -21,14 +21,14 @@ public partial class PaintBubble : BaseItem
         _bubble.ChangeMeshColor(DyeColor);
     }
 
-    public override void UseItem(ItemUsageArgs args)
+    public override bool UseItem(ItemUsageArgs args)
     {
         if (!args.IsPrimaryUse)
-            return;
+            return false;
 
         var hitObject = ItemUser.rayCast.GetCollider();
         if (hitObject is not Placeable hitPlaceable)
-            return;
+            return false;
 
         var paintable = hitPlaceable.componentHolder
             .GetChildren()
@@ -38,9 +38,14 @@ public partial class PaintBubble : BaseItem
         if (paintable == null)
         {
             NcLogger.Log($"Missing paintable component in {hitPlaceable.Name}");
-            return;
+            return false;
         }
 
+        // repainting with the same colour changes nothing, so it shouldn't waste a bubble.
+        if (paintable.CurrentColor.IsEqualApprox(DyeColor))
+            return false;
+
         paintable.TriggerPaint(DyeColor);
+        return true;
     }
 }
