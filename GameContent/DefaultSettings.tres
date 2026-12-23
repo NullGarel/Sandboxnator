@@ -4,5 +4,4 @@
 
 [resource]
 script = ExtResource("1_gdefa")
-AmbientOcclusion = true
 metadata/_custom_type_script = "uid://dnuf77hkcgnw1"

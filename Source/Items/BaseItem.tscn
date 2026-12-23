@@ -1,7 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://db8m6k6h60fdk"]
+[gd_scene format=3 uid="uid://db8m6k6h60fdk"]
 
 [ext_resource type="Script" uid="uid://dohfge5i1dn5p" path="res://Source/Items/BaseItem.cs" id="1_a4t18"]
 
-[node name="BaseItem" type="Node3D"]
+[node name="BaseItem" type="Node3D" unique_id=170793592]
 script = ExtResource("1_a4t18")
-animateHand = true

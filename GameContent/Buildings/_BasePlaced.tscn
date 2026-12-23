@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bv0c7lrf15lmu" path="res://Source/Entities/Buildings/Placeable.cs" id="1_lrkqx"]
 [ext_resource type="PackedScene" uid="uid://dt7f7iern17j1" path="res://Source/Entities/Buildings/Snapper.tscn" id="3_jxyuh"]
-[ext_resource type="Script" uid="uid://e34gkmm62lfj" path="res://addons/NullGarelUtils/Util/ComponentSystem/ComponentHolder.cs" id="4_peig7"]
+[ext_resource type="Script" uid="uid://ccxd56gggu43j" path="res://addons/NullGarelUtils/Util/ComponentSystem/ComponentHolder.cs" id="4_peig7"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0od6p"]
 properties/0/path = NodePath(".:position")
@@ -12,10 +12,11 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[node name="BasePlaced" type="RigidBody3D" unique_id=1927012819 node_paths=PackedStringArray("componentHolder")]
+[node name="BasePlaced" type="RigidBody3D" unique_id=1927012819 node_paths=PackedStringArray("componentHolder", "_materialOverrideMeshes")]
 freeze = true
 script = ExtResource("1_lrkqx")
 componentHolder = NodePath("ComponentHolder")
+_materialOverrideMeshes = []
 
 [node name="BaseTransformSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=999469991]
 replication_config = SubResource("SceneReplicationConfig_0od6p")

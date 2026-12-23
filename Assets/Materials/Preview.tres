@@ -1,9 +1,10 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://b8qe5ox5smlkp"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b8qe5ox5smlkp"]
 
-[ext_resource type="Shader" path="res://Assets/Shaders/PreviewShader.gdshader" id="1_tu22f"]
+[ext_resource type="Shader" uid="uid://ddriibxygg3al" path="res://Assets/Shaders/PreviewShader.gdshader" id="1_tu22f"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_tu22f")
-shader_parameter/renderColor = Vector3(0, 1, 0)
-shader_parameter/transparency = 0.25
+shader_parameter/outline_color = Vector3(0, 1, 1)
+shader_parameter/outline_thickness = 0.005
+shader_parameter/fill_alpha = 0.5

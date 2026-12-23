@@ -8,7 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://b8xbjq5ide70f" path="res://Assets/Sounds/ui_message_received.mp3" id="3_bxpi0"]
 [ext_resource type="Texture2D" uid="uid://bvrby5xk2pk1j" path="res://GameContent/Items/Hammer/HammerIcon.png" id="4_lmeus"]
 [ext_resource type="Texture2D" uid="uid://1iu221gkwyp" path="res://Assets/Textures/Icons/icon_alignment_grid.png" id="6_f17go"]
-[ext_resource type="Script" uid="uid://e34gkmm62lfj" path="res://addons/NullGarelUtils/Util/ComponentSystem/ComponentHolder.cs" id="7_kauam"]
+[ext_resource type="Script" uid="uid://ccxd56gggu43j" path="res://addons/NullGarelUtils/Util/ComponentSystem/ComponentHolder.cs" id="7_kauam"]
 [ext_resource type="Resource" uid="uid://cl45y4bd2wu6b" path="res://Source/Entities/Player/Movement/DefaultPlayerMovementStats.tres" id="9_hnsoe"]
 [ext_resource type="Script" uid="uid://b48urjcts4ei0" path="res://Source/Entities/Player/Item/PlayerItemUse.cs" id="9_rtpsh"]
 [ext_resource type="Script" uid="uid://g2wgr24sb1q6" path="res://Source/Entities/Player/UI/PlayerChatHud.cs" id="10_np6ov"]
@@ -312,14 +312,14 @@ theme_override_constants/margin_bottom = 4
 layout_mode = 2
 texture = ExtResource("4_lmeus")
 
-[node name="HotbarSlots" type="HBoxContainer" parent="HUD/HotBar/MarginContainer/Items"]
+[node name="HotbarSlots" type="HBoxContainer" parent="HUD/HotBar/MarginContainer/Items" unique_id=1141007131]
 layout_mode = 2
 
-[node name="InventoryButton" type="Button" parent="HUD/HotBar/MarginContainer/Items"]
+[node name="InventoryButton" type="Button" parent="HUD/HotBar/MarginContainer/Items" unique_id=671579121]
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "Inventory (I)"
+focus_mode = 0
 text = "INV"
 
 [node name="QuickChatContainer" type="MarginContainer" parent="HUD" unique_id=912504337]
@@ -464,7 +464,7 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 texture = ExtResource("6_f17go")
 
-[node name="InventoryMenu" parent="HUD" node_paths=PackedStringArray("_playerItemSync") instance=ExtResource("27_invmn")]
+[node name="InventoryMenu" parent="HUD" unique_id=1055095082 node_paths=PackedStringArray("_playerItemSync") instance=ExtResource("27_invmn")]
 visible = false
 layout_mode = 1
 _playerItemSync = NodePath("../../ComponentHolder/PlayerItemSync")
@@ -545,10 +545,11 @@ _neck = NodePath("../../Neck")
 _movementStateAnimation = NodePath("../../PlayerModel/ModelAnimator")
 ProfileDataDict = {}
 
-[node name="PlayerHUD" type="Node3D" parent="ComponentHolder" unique_id=736340043 node_paths=PackedStringArray("chatRoot", "_hotBar", "_crossHair", "_escMenu", "_leaveGameBtn", "_settingsBtn", "_alignmentInformationIcon", "_inventoryMenu")]
+[node name="PlayerHUD" type="Node3D" parent="ComponentHolder" unique_id=736340043 node_paths=PackedStringArray("chatRoot", "_hotBar", "_inventoryMenu", "_crossHair", "_escMenu", "_leaveGameBtn", "_settingsBtn", "_alignmentInformationIcon")]
 script = ExtResource("13_7hef5")
 chatRoot = NodePath("../../HUD/ChatRoot")
 _hotBar = NodePath("../../HUD/HotBar")
+_inventoryMenu = NodePath("../../HUD/InventoryMenu")
 _crossHair = NodePath("../../HUD/CrossHair")
 _defaultCrosshair = ExtResource("2_hnsoe")
 _interactionCrosshair = ExtResource("16_2gtko")
@@ -556,7 +557,6 @@ _escMenu = NodePath("../../HUD/EscMenu")
 _leaveGameBtn = NodePath("../../HUD/EscMenu/MarginContainer/VBoxContainer/LeaveGameBtn")
 _settingsBtn = NodePath("../../HUD/EscMenu/MarginContainer/VBoxContainer/SettingsBtn")
 _alignmentInformationIcon = NodePath("../../HUD/BuildingInfoContainer/AlignmentInfoIcon")
-_inventoryMenu = NodePath("../../HUD/InventoryMenu")
 _gridIcon = ExtResource("6_f17go")
 _snapperIcon = ExtResource("16_2nyvo")
 

@@ -293,12 +293,10 @@ transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="MainDoor" type="MeshInstance3D" parent="DoorModel" index="0" unique_id=2072508646]
 mesh = SubResource("ArrayMesh_1yy2y")
-skeleton = NodePath("")
 
 [node name="DoorHandle" type="MeshInstance3D" parent="DoorModel" index="1" unique_id=1495860018]
 transform = Transform3D(0.7071067, 0.7071068, 0, -0.7071068, 0.7071067, 0, 0, 0, 1, 0.3125, 1, 0)
 mesh = SubResource("ArrayMesh_5mrmn")
-skeleton = NodePath("")
 
 [node name="DoorAnimator" type="AnimationPlayer" parent="." index="5" unique_id=1265080214]
 libraries/ = SubResource("AnimationLibrary_3ib17")

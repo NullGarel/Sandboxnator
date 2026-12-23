@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cv6dm6jcf3jqa"]
 
-[ext_resource type="Script" path="res://Source/Entities/Player/UI/Inventory/ItemSlotButton.cs" id="1_slot"]
+[ext_resource type="Script" uid="uid://cyv3rdri1drpl" path="res://Source/Entities/Player/UI/Inventory/ItemSlotButton.cs" id="1_slot"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_selected"]
 bg_color = Color(1, 1, 1, 0.18)
@@ -14,18 +14,18 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="HotbarSlot" type="Button" node_paths=PackedStringArray("_icon", "_amountLabel", "_slotNumberLabel")]
+[node name="HotbarSlot" type="Button" unique_id=993484723 node_paths=PackedStringArray("_icon", "_amountLabel", "_slotNumberLabel")]
 custom_minimum_size = Vector2(56, 56)
+clip_contents = true
 size_flags_horizontal = 4
 focus_mode = 0
-clip_contents = true
 script = ExtResource("1_slot")
 _icon = NodePath("Icon")
 _amountLabel = NodePath("Amount")
 _slotNumberLabel = NodePath("KeyNumber")
 _selectedStyle = SubResource("StyleBoxFlat_selected")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=2003870300]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +40,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Amount" type="Label" parent="."]
+[node name="Amount" type="Label" parent="." unique_id=975589376]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,13 +51,12 @@ offset_right = -3.0
 offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 14
 text = "x96"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="KeyNumber" type="Label" parent="."]
+[node name="KeyNumber" type="Label" parent="." unique_id=231082344]
 modulate = Color(1, 1, 1, 0.7)
 layout_mode = 1
 anchors_preset = 15
@@ -69,6 +68,5 @@ offset_right = -3.0
 offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 14
 text = "1"

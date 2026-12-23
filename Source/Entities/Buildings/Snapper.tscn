@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dt7f7iern17j1"]
+[gd_scene format=3 uid="uid://dt7f7iern17j1"]
 
 [ext_resource type="Script" uid="uid://bvc72nnun3ec6" path="res://Source/Entities/Buildings/Snapper.cs" id="1_ciduf"]
 [ext_resource type="Material" uid="uid://b8qe5ox5smlkp" path="res://Assets/Materials/Preview.tres" id="2_3n7qd"]
@@ -13,16 +13,16 @@ rings = 3
 [sub_resource type="SphereShape3D" id="SphereShape3D_iq1jk"]
 radius = 0.1
 
-[node name="Snapper" type="Node3D"]
+[node name="Snapper" type="Node3D" unique_id=579415803]
 script = ExtResource("1_ciduf")
 
-[node name="preview" type="MeshInstance3D" parent="."]
+[node name="preview" type="MeshInstance3D" parent="." unique_id=446881570]
 visible = false
 mesh = SubResource("SphereMesh_3x3iw")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=286148710]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=884713012]
 shape = SubResource("SphereShape3D_iq1jk")
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

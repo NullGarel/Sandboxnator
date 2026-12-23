@@ -1,7 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bnwnratn6imgt"]
+[gd_scene format=3 uid="uid://bnwnratn6imgt"]
 
 [ext_resource type="Script" uid="uid://p267veusxi0x" path="res://Source/Network/ServerDiscovery/ServerDiscovery.cs" id="1_70j8d"]
 
-[node name="ServerDiscoveryService" type="Node"]
+[node name="ServerDiscoveryService" type="Node" unique_id=638908810]
 script = ExtResource("1_70j8d")
-broadcastTimeout = 2.048

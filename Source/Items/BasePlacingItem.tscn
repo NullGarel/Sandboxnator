@@ -10,12 +10,11 @@ material = ExtResource("2_a2mfg")
 [sub_resource type="BoxShape3D" id="BoxShape3D_pcbtr"]
 size = Vector3(0.95, 0.95, 0.95)
 
-[node name="BasePlacingItem" type="Node3D" unique_id=1913946057 node_paths=PackedStringArray("_previewMesh", "_previewCollider")]
+[node name="BasePlacingItem" type="Node3D" unique_id=1913946057 node_paths=PackedStringArray("_materialOverrideMeshes", "_previewMesh", "_previewCollider")]
 script = ExtResource("1_wv8dl")
+_materialOverrideMeshes = []
 _previewMesh = NodePath("PreviewMesh")
 _previewCollider = NodePath("PreviewCollider")
-animateHand = true
-usageCooldown = 0.125
 
 [node name="HandItem" type="MeshInstance3D" parent="." unique_id=348518840]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)

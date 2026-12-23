@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://daeohd3l584iw"]
 
-[ext_resource type="Script" path="res://Source/Entities/Player/UI/Inventory/ItemSlotButton.cs" id="1_slot"]
+[ext_resource type="Script" uid="uid://cyv3rdri1drpl" path="res://Source/Entities/Player/UI/Inventory/ItemSlotButton.cs" id="1_slot"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_selected"]
 bg_color = Color(1, 1, 1, 0.18)
@@ -14,11 +14,11 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="ItemSlotRow" type="Button" node_paths=PackedStringArray("_icon", "_nameLabel", "_idLabel", "_amountLabel", "_slotNumberLabel")]
+[node name="ItemSlotRow" type="Button" unique_id=2083989733 node_paths=PackedStringArray("_icon", "_nameLabel", "_idLabel", "_amountLabel", "_slotNumberLabel")]
 custom_minimum_size = Vector2(0, 52)
+clip_contents = true
 size_flags_horizontal = 3
 focus_mode = 0
-clip_contents = true
 script = ExtResource("1_slot")
 _icon = NodePath("Margin/Row/Icon")
 _nameLabel = NodePath("Margin/Row/Name")
@@ -27,7 +27,7 @@ _amountLabel = NodePath("Margin/Row/Amount")
 _slotNumberLabel = NodePath("Margin/Row/SlotNumber")
 _selectedStyle = SubResource("StyleBoxFlat_selected")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1180374693]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,49 +40,45 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
-[node name="Row" type="HBoxContainer" parent="Margin"]
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=1421822242]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="SlotNumber" type="Label" parent="Margin/Row"]
+[node name="SlotNumber" type="Label" parent="Margin/Row" unique_id=1737574090]
+modulate = Color(1, 1, 1, 0.7)
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
-mouse_filter = 2
-modulate = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 14
 text = "1"
 vertical_alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Margin/Row"]
+[node name="Icon" type="TextureRect" parent="Margin/Row" unique_id=1206256141]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Name" type="Label" parent="Margin/Row"]
+[node name="Name" type="Label" parent="Margin/Row" unique_id=101529163]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
 theme_override_font_sizes/font_size = 18
 text = "Item name"
 vertical_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="Id" type="Label" parent="Margin/Row"]
-layout_mode = 2
-mouse_filter = 2
+[node name="Id" type="Label" parent="Margin/Row" unique_id=1334971183]
 modulate = Color(1, 1, 1, 0.55)
+layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "ItemId"
 vertical_alignment = 1
 
-[node name="Amount" type="Label" parent="Margin/Row"]
+[node name="Amount" type="Label" parent="Margin/Row" unique_id=1051688929]
 custom_minimum_size = Vector2(36, 0)
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 14
 text = "x96"
 horizontal_alignment = 2

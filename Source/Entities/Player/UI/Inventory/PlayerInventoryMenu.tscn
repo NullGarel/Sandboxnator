@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://co7r286i6vwa7"]
 
-[ext_resource type="Script" path="res://Source/Entities/Player/UI/Inventory/PlayerInventoryMenu.cs" id="1_menu"]
-[ext_resource type="PackedScene" path="res://Source/Entities/Player/UI/Inventory/InventorySlotRow.tscn" id="2_row"]
-[ext_resource type="PackedScene" path="res://Source/Entities/Player/UI/Inventory/ItemSlotRow.tscn" id="3_entry"]
+[ext_resource type="Script" uid="uid://dfg774uswd3d6" path="res://Source/Entities/Player/UI/Inventory/PlayerInventoryMenu.cs" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://be6srp74wcp8q" path="res://Source/Entities/Player/UI/Inventory/InventorySlotRow.tscn" id="2_row"]
+[ext_resource type="PackedScene" uid="uid://daeohd3l584iw" path="res://Source/Entities/Player/UI/Inventory/ItemSlotRow.tscn" id="3_entry"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_creative"]
 bg_color = Color(0.11, 0.12, 0.14, 0.97)
@@ -16,7 +16,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="PlayerInventoryMenu" type="Control" node_paths=PackedStringArray("_slotList", "_creativeButton", "_closeButton", "_statusLabel", "_creativePanel", "_creativeList", "_closeCreativeButton", "_searchEdit", "_fullStackToggle")]
+[node name="PlayerInventoryMenu" type="Control" unique_id=1175196367 node_paths=PackedStringArray("_slotList", "_creativeButton", "_closeButton", "_statusLabel", "_creativePanel", "_creativeList", "_closeCreativeButton", "_searchEdit", "_fullStackToggle")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +36,7 @@ _closeCreativeButton = NodePath("CreativePanel/Margin/VBox/Header/CloseCreativeB
 _searchEdit = NodePath("CreativePanel/Margin/VBox/SearchRow/SearchEdit")
 _fullStackToggle = NodePath("CreativePanel/Margin/VBox/SearchRow/FullStackToggle")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=666171713]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.45)
 
-[node name="InventoryPanel" type="PanelContainer" parent="."]
+[node name="InventoryPanel" type="PanelContainer" parent="." unique_id=160904197]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
@@ -55,65 +55,65 @@ anchor_bottom = 0.86
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="InventoryPanel"]
+[node name="Margin" type="MarginContainer" parent="InventoryPanel" unique_id=1200329205]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBox" type="VBoxContainer" parent="InventoryPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="InventoryPanel/Margin" unique_id=91042857]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Header" type="HBoxContainer" parent="InventoryPanel/Margin/VBox"]
+[node name="Header" type="HBoxContainer" parent="InventoryPanel/Margin/VBox" unique_id=1758799183]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="InventoryPanel/Margin/VBox/Header"]
+[node name="Title" type="Label" parent="InventoryPanel/Margin/VBox/Header" unique_id=1781917941]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Inventory"
 vertical_alignment = 1
 
-[node name="CreativeButton" type="Button" parent="InventoryPanel/Margin/VBox/Header"]
+[node name="CreativeButton" type="Button" parent="InventoryPanel/Margin/VBox/Header" unique_id=1467820716]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "Pick any item from the game"
+focus_mode = 0
 text = "Creative"
 
-[node name="CloseButton" type="Button" parent="InventoryPanel/Margin/VBox/Header"]
+[node name="CloseButton" type="Button" parent="InventoryPanel/Margin/VBox/Header" unique_id=1844711523]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "Close the inventory (I / Esc)"
+focus_mode = 0
 text = "Close"
 
-[node name="StatusLabel" type="Label" parent="InventoryPanel/Margin/VBox"]
+[node name="StatusLabel" type="Label" parent="InventoryPanel/Margin/VBox" unique_id=1385623338]
 visible = false
 modulate = Color(1, 0.85, 0.4, 1)
 layout_mode = 2
 text = "Status"
 
-[node name="HintLabel" type="Label" parent="InventoryPanel/Margin/VBox"]
+[node name="HintLabel" type="Label" parent="InventoryPanel/Margin/VBox" unique_id=1077271617]
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Slots 1-9 are your hotbar  |  Tap: hold item  |  Drag: move  |  X: throw away"
 autowrap_mode = 3
 
-[node name="SlotsScroll" type="ScrollContainer" parent="InventoryPanel/Margin/VBox"]
+[node name="SlotsScroll" type="ScrollContainer" parent="InventoryPanel/Margin/VBox" unique_id=2079113753]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="SlotList" type="VBoxContainer" parent="InventoryPanel/Margin/VBox/SlotsScroll"]
+[node name="SlotList" type="VBoxContainer" parent="InventoryPanel/Margin/VBox/SlotsScroll" unique_id=137109185]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="CreativePanel" type="PanelContainer" parent="."]
+[node name="CreativePanel" type="PanelContainer" parent="." unique_id=1575588399]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -125,62 +125,62 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_creative")
 
-[node name="Margin" type="MarginContainer" parent="CreativePanel"]
+[node name="Margin" type="MarginContainer" parent="CreativePanel" unique_id=1479492609]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBox" type="VBoxContainer" parent="CreativePanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="CreativePanel/Margin" unique_id=1941349558]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Header" type="HBoxContainer" parent="CreativePanel/Margin/VBox"]
+[node name="Header" type="HBoxContainer" parent="CreativePanel/Margin/VBox" unique_id=181903088]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="CreativePanel/Margin/VBox/Header"]
+[node name="Title" type="Label" parent="CreativePanel/Margin/VBox/Header" unique_id=2070233605]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Creative"
 vertical_alignment = 1
 
-[node name="CloseCreativeButton" type="Button" parent="CreativePanel/Margin/VBox/Header"]
+[node name="CloseCreativeButton" type="Button" parent="CreativePanel/Margin/VBox/Header" unique_id=2094107871]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "Close the creative panel"
+focus_mode = 0
 text = "X"
 
-[node name="HintLabel" type="Label" parent="CreativePanel/Margin/VBox"]
+[node name="HintLabel" type="Label" parent="CreativePanel/Margin/VBox" unique_id=1253401909]
 modulate = Color(1, 1, 1, 0.6)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Tap an item to add it to your inventory"
 autowrap_mode = 3
 
-[node name="SearchRow" type="HBoxContainer" parent="CreativePanel/Margin/VBox"]
+[node name="SearchRow" type="HBoxContainer" parent="CreativePanel/Margin/VBox" unique_id=472915569]
 layout_mode = 2
 
-[node name="SearchEdit" type="LineEdit" parent="CreativePanel/Margin/VBox/SearchRow"]
+[node name="SearchEdit" type="LineEdit" parent="CreativePanel/Margin/VBox/SearchRow" unique_id=674239664]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Search name or ID..."
 clear_button_enabled = true
 
-[node name="FullStackToggle" type="CheckButton" parent="CreativePanel/Margin/VBox/SearchRow"]
+[node name="FullStackToggle" type="CheckButton" parent="CreativePanel/Margin/VBox/SearchRow" unique_id=171802011]
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "Add a whole stack instead of a single item"
+focus_mode = 0
 text = "Full stack"
 
-[node name="CreativeScroll" type="ScrollContainer" parent="CreativePanel/Margin/VBox"]
+[node name="CreativeScroll" type="ScrollContainer" parent="CreativePanel/Margin/VBox" unique_id=866386757]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="CreativeList" type="VBoxContainer" parent="CreativePanel/Margin/VBox/CreativeScroll"]
+[node name="CreativeList" type="VBoxContainer" parent="CreativePanel/Margin/VBox/CreativeScroll" unique_id=1172662099]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
