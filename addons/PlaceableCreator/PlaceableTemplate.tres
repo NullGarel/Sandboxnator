@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlaceableItemData" format=3 uid="uid://c3lq8fsadima5"]
+
+[ext_resource type="Script" uid="uid://cnb6qwfwd4ofm" path="res://Source/Items/PlaceableItemData.cs" id="1_data"]
+[ext_resource type="AudioStream" uid="uid://drcyqysa48vv4" path="res://_ThirdParty/KenneyImpactSounds/Audio/footstep_concrete_000.ogg" id="2_sound"]
+
+[resource]
+script = ExtResource("1_data")
+PlacementSound = ExtResource("2_sound")
+IsConsumable = true
+metadata/_custom_type_script = "uid://cnb6qwfwd4ofm"

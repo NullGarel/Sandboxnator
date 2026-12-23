@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ds06t0rccv1wf"]
+
+[ext_resource type="Script" uid="uid://cl8l1clcyvaxu" path="res://Source/Entities/Components/Paintable.cs" id="1_paint"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_paint"]
+properties/0/path = NodePath(".:CurrentColor")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="Paintable" type="Node" node_paths=PackedStringArray("_targetMeshes")]
+script = ExtResource("1_paint")
+_targetMeshes = []
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_paint")

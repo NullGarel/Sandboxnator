@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PlaceableItemData" format=3 uid="uid://dgrkoji5c1of7"]
+
+[ext_resource type="PackedScene" uid="uid://kicqsbwx5srw" path="res://GameContent/Buildings/Cone/PlacedCone.tscn" id="1_w1gfv"]
+[ext_resource type="Texture2D" uid="uid://yrruh6e45gkt" path="res://GameContent/Items/Cone/IconCone.png" id="2_b2802"]
+[ext_resource type="PackedScene" uid="uid://wgea4e2y5142" path="res://GameContent/Items/Cone/ItemCone.tscn" id="3_udqrd"]
+[ext_resource type="Material" uid="uid://cltlkw8l5a2hn" path="res://Assets/Materials/smoothTileMaterial.tres" id="4_4baqi"]
+[ext_resource type="AudioStream" uid="uid://kp5bahfnxcr5" path="res://_ThirdParty/KenneyImpactSounds/Audio/impactPlate_medium_000.ogg" id="5_c38jf"]
+[ext_resource type="Script" uid="uid://cnb6qwfwd4ofm" path="res://Source/Items/PlaceableItemData.cs" id="6_wrk5s"]
+
+[resource]
+script = ExtResource("6_wrk5s")
+BuildingScene = ExtResource("1_w1gfv")
+PlacementSound = ExtResource("5_c38jf")
+MaterialOverride = ExtResource("4_4baqi")
+ItemScene = ExtResource("3_udqrd")
+ItemId = "SmoothCone"
+ItemIcon = ExtResource("2_b2802")
+ItemName = "Smooth Cone"
+IsConsumable = true
+metadata/_custom_type_script = "uid://cnb6qwfwd4ofm"
