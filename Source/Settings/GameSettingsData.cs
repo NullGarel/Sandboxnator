@@ -19,6 +19,12 @@ public partial class GameSettingsData : Resource
     [SettingsSlider(SettingsCategory.Controls, "Sensitivity", 16, 256, 1)]
     [Export] public double LookSensitivity { get; set; } = 100;
 
+    /// <summary>
+    /// Keyboard/mouse bindings changed by the player, by action name. See <see cref="KeyBindings"/>.
+    /// Replace the whole dictionary instead of modifying it, duplicated settings may share it.
+    /// </summary>
+    [Export] public Godot.Collections.Dictionary<string, Godot.Collections.Array<InputEvent>> KeyBindingOverrides { get; set; } = [];
+
     #endregion
 
 
@@ -54,6 +60,21 @@ public partial class GameSettingsData : Resource
 
     [SettingsSlider(SettingsCategory.Graphics, "Glow bloom", 0, 1, 0.01, "P0")]
     [Export] public float Bloom { get; set; } = 0.0f;
+
+    #endregion
+
+
+    #region Audio
+
+    [ExportCategory("Audio")]
+    [SettingsSlider(SettingsCategory.Audio, "Master volume", 0, 1, 0.01, "P0")]
+    [Export] public float MasterVolume { get; set; } = 1.0f;
+
+    [SettingsSlider(SettingsCategory.Audio, "World sounds", 0, 1, 0.01, "P0")]
+    [Export] public float WorldVolume { get; set; } = 1.0f;
+
+    [SettingsSlider(SettingsCategory.Audio, "Interface sounds", 0, 1, 0.01, "P0")]
+    [Export] public float InterfaceVolume { get; set; } = 1.0f;
 
     #endregion
 }

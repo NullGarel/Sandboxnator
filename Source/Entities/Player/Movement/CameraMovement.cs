@@ -29,6 +29,12 @@ public partial class CameraMovement : AbstractComponent<Player>, ISettingsLoader
 		_playerInput.OnMouseMovement += LookAction;
 	}
 
+	public override void _ExitTree()
+	{
+		if (GameRegistries.Instance != null)
+			GameRegistries.Instance.OnSettingsChanged -= UpdateSettingsData;
+	}
+
 	private void LookAction()
 	{
 		body.RotateY(-_playerInput.LookVector.X * _sensitivity);

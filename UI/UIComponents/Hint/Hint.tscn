@@ -16,6 +16,7 @@ hintLabel = NodePath("Panel/HintLabel")
 [node name="UiHint" type="AudioStreamPlayer" parent="." unique_id=275074050]
 stream = ExtResource("2_gh58f")
 autoplay = true
+bus = &"Interface"
 
 [node name="Panel" type="Panel" parent="." unique_id=735078928]
 layout_mode = 0

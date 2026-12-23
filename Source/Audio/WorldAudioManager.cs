@@ -5,6 +5,7 @@ using System;
 using Godot;
 using Godot.Collections;
 using NullGarel.Sandboxnator.Registry;
+using NullGarel.Sandboxnator.Settings;
 using NullGarel.Util.GodotHelpers;
 using NullGarel.Util.Log;
 namespace NullGarel.Sandboxnator.Audio;
@@ -64,6 +65,7 @@ public partial class WorldAudioManager : Singleton<WorldAudioManager>
 		streamPlayer.Stop();
 		streamPlayer.GlobalPosition = globalPosition;
 		streamPlayer.Stream = stream;
+		streamPlayer.Bus = AudioBuses.World;
 		streamPlayer.PitchScale = pitchScale;
 		streamPlayer.Play();
 		streamPlayer.Finished += streamPlayer.QueueFree;

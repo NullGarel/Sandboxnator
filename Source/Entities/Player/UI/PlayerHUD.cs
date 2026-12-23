@@ -1,5 +1,7 @@
 using Godot;
 using NullGarel.Sandboxnator.Network;
+using NullGarel.Sandboxnator.Registry;
+using NullGarel.Sandboxnator.Settings;
 using NullGarel.Sandboxnator.UI;
 using NullGarel.Util.ComponentSystem;
 namespace NullGarel.Sandboxnator.Entity;
@@ -8,7 +10,7 @@ namespace NullGarel.Sandboxnator.Entity;
 /// Centralized component of Graphical User Interface to a player
 /// </summary>
 [GodotClassName(nameof(PlayerHUD))]
-public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
+public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader, ISettingsLoader
 {
     [ExportCategory("Main Controls")]
     [Export] public Control chatRoot;
@@ -46,10 +48,13 @@ public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
             return;
 
         ConnectUISignals();
+        GameRegistries.Instance.OnSettingsChanged += UpdateSettingsData;
+        UpdateSettingsData();
 
         _playerInput.OnUiEscape += () =>
         {
-            if (IsChatOpen) return;
+            // the settings menu is drawn over the ESC menu, closing it from behind would resume the game.
+            if (IsChatOpen || SandboxnatorMain.Instance.IsSettingsOpen) return;
             if (IsInventoryOpen)
             {
                 CloseInventory();
@@ -80,8 +85,18 @@ public partial class PlayerHUD : AbstractComponent<Player>, IUiSignalLoader
         _crossHair.Texture = _playerInteract.IsFacingInteractable ? _interactionCrosshair : _defaultCrosshair;
     }
 
+    // the interaction crosshair shows the key bound to interact.
+    public void UpdateSettingsData()
+    {
+        InputEvent[] bindings = KeyBindings.GetBindings(GameRegistries.Instance.SettingsData, "interact");
+        _interactionCrosshair = KeyBindings.GetPromptIcon(bindings[0]);
+    }
+
     public override void _ExitTree()
     {
+        if (GameRegistries.Instance != null)
+            GameRegistries.Instance.OnSettingsChanged -= UpdateSettingsData;
+
         if(!NetworkManager.Instance.HasMultiplayerPeer()) return;
         if (!IsInstanceValid(this)) return;
         if (!IsMultiplayerAuthority()) return;

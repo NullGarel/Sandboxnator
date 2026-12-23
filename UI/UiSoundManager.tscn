@@ -13,9 +13,12 @@ _popUpSound = NodePath("PopUp")
 
 [node name="Hover" type="AudioStreamPlayer" parent="." unique_id=1986666718]
 stream = ExtResource("2_usaph")
+bus = &"Interface"
 
 [node name="PopUp" type="AudioStreamPlayer" parent="." unique_id=418668597]
 stream = ExtResource("3_7fqf7")
+bus = &"Interface"
 
 [node name="Interact" type="AudioStreamPlayer" parent="." unique_id=52721634]
 stream = ExtResource("3_usx8j")
+bus = &"Interface"

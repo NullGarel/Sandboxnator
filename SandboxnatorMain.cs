@@ -34,6 +34,7 @@ public partial class SandboxnatorMain : Singleton<SandboxnatorMain>, ISettingsLo
 	];
 
 	private bool _settingsOpen;
+	public bool IsSettingsOpen => _settingsOpen;
 
 	public override void _Ready()
 	{
@@ -126,7 +127,8 @@ public partial class SandboxnatorMain : Singleton<SandboxnatorMain>, ISettingsLo
 		DisplayServer.VSyncMode vSyncMode = d.VSync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled;
 		DisplayServer.WindowSetVsyncMode(vSyncMode);
 
-
+		AudioBuses.Apply(d);
+		KeyBindings.Apply(d);
 	}
 
 }

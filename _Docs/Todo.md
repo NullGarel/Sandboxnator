@@ -39,17 +39,17 @@
     - PreviewMesh(MeshInstance3D) - the "ghost" that shows where the building will be placed
     - PreviewCollider(Area3D) `PreviewCollider.cs` - to check whether or not the building is overlapping and should or not be placed.
   - `PlacedCube.tscn` `_BasePlaced`
-- [ ] - Separate the utils from the project and make it into a reusable addon
+- [x] - Separate the utils from the project and make it into a reusable addon
 
 ---
 
 ## UI aspects
 
-- [ ] - Finish the settings menu.
+- [x] - Finish the settings menu.
   - [x] - Controls
-    - [ ] - Add a way to change keybinds in-game
+    - [x] - Add a way to change keybinds in-game
   - [x] - Graphics
-  - [ ] - Audio settings
+  - [x] - Audio settings
 
 - [x] - Add a persistent "recent chat messages" overlay so opening the full chat isn't required to read messages.
   - [x] - Make the most recent message fade after some time in function of the length of the message

@@ -23,6 +23,7 @@ public partial class SettingsMenu : Control, IUiSignalLoader
 
 	private readonly Dictionary<PropertyInfo, Slider> _boundSliders = [];
 	private readonly Dictionary<PropertyInfo, CheckBox> _boundTogglers = [];
+	private readonly KeybindsEditor _keybindsEditor = new();
 	private GameSettingsData _currentGameSettings = new();
 
 	public override void _Ready()
@@ -45,6 +46,9 @@ public partial class SettingsMenu : Control, IUiSignalLoader
 
 		GenerateSliders(props);
 		GenerateTogglers(props);
+
+		_controlsSettingsContainer.AddChild(_keybindsEditor);
+		_keybindsEditor.Generate();
 	}
 
 	private VBoxContainer AcquireTarget(SettingsControlAttribute attr)
@@ -188,6 +192,8 @@ public partial class SettingsMenu : Control, IUiSignalLoader
 			prop.SetValue(_currentGameSettings, convertedValue);
 		}
 
+		_keybindsEditor.SaveTo(_currentGameSettings);
+
 		greg.SettingsData = _currentGameSettings;
 	}
 
@@ -215,6 +221,8 @@ public partial class SettingsMenu : Control, IUiSignalLoader
 				slider.ButtonPressed = Convert.ToBoolean(value);
 			}
 		}
+
+		_keybindsEditor.LoadFrom(_currentGameSettings);
 	}
 
 	#endregion

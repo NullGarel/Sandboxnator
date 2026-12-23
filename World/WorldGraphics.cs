@@ -16,6 +16,12 @@ public partial class WorldGraphics : Node, ISettingsLoader
 		GameRegistries.Instance.OnSettingsChanged += UpdateSettingsData;
 	}
 
+	public override void _ExitTree()
+	{
+		if (GameRegistries.Instance != null)
+			GameRegistries.Instance.OnSettingsChanged -= UpdateSettingsData;
+	}
+
 	public void UpdateSettingsData()
 	{
 		GameSettingsData d = GameRegistries.Instance.SettingsData;
