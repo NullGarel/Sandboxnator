@@ -27,7 +27,7 @@
 - [x] - Have an organized way to synchronize data via Godot's `MultiplayerSynchronizer`.
 - [ongoing] - Implement full world state serialization (buildings, players, entities, items) to support saving and sharing world files.
 - [x] - Implement the ability for items to store their own custom data that goes beyond just its ID.
-- [ ] - Build a data-driven system or an editor tool to allow for easier creation of PlaceableItems, currently, you need to define three different assets in order to add a single new building item to the game:
+- [x] - Build a data-driven system or an editor tool to allow for easier creation of PlaceableItems, currently, you need to define three different assets in order to add a single new building item to the game:
 **currently, the basics are:**
   - `PlaceableItemData` : `ItemData` : `Resource` - the item that will be in the registry.
   - `PlaceableItem` : `BaseItem` - The model and item that will be held by the player's hand.
