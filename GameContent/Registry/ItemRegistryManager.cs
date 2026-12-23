@@ -18,7 +18,7 @@ public partial class ItemRegistryManager : IRegistryManager
 				NcLogger.LogType.Register
 			);
 
-			if (itemData is PlaceableItemData placingItemData)
+			if (itemData is PlaceableItemData placeableItemData)
 			{
 				NcLogger.Log(
 					$"({itemData.ItemId}) is a placeable building, adding to building registry as well.",
@@ -27,7 +27,7 @@ public partial class ItemRegistryManager : IRegistryManager
 
 				GameRegistries.Instance.PlaceableRegistry.Register(
 					itemData.ItemId,
-					placingItemData.BuildingScene
+					placeableItemData.BuildingScene
 				);
 			}
 

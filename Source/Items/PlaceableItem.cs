@@ -8,8 +8,8 @@ using NullGarel.Util.GodotHelpers;
 namespace NullGarel.Sandboxnator.Item;
 
 [GlobalClass]
-[GodotClassName("PlacingItem")]
-public partial class PlacingItem : BaseItem
+[GodotClassName("PlaceableItem")]
+public partial class PlaceableItem : BaseItem
 {
 
 	[ExportCategory("Overrides")]
@@ -83,11 +83,11 @@ public partial class PlacingItem : BaseItem
 		Node spawned = SandboxnatorMain.World.PlaceableSpawner.Spawn(DictPack.Pack(spawnData));
 		if (spawned == null) return false;
 
-		PlayPlacingSound(spawnData.Position);
+		PlayPlacementSound(spawnData.Position);
 		return true;
 	}
 
-	private void PlayPlacingSound(Vector3 placementPosition)
+	private void PlayPlacementSound(Vector3 placementPosition)
 	{
 		if (_itemData.PlacementSound == null) return;
 

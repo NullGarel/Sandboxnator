@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqy5tanhto0wp"]
 
-[ext_resource type="PackedScene" uid="uid://brra32kqxyt3m" path="res://Source/Items/BasePlacingItem.tscn" id="1_8f7pl"]
+[ext_resource type="PackedScene" uid="uid://brra32kqxyt3m" path="res://Source/Items/BasePlaceableItem.tscn" id="1_8f7pl"]
 [ext_resource type="PackedScene" uid="uid://beyl7s33u6yo3" path="res://GameContent/Buildings/Door/Assets/Door.gltf" id="2_1mrhx"]
 [ext_resource type="Material" uid="uid://b8qe5ox5smlkp" path="res://Assets/Materials/Preview.tres" id="3_1mrhx"]
 

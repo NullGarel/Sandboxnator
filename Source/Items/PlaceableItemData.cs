@@ -2,7 +2,7 @@ using Godot;
 namespace NullGarel.Sandboxnator.Item;
 
 /// <summary>
-/// The data representation of a placing item in areas such as the inventory(as an ID) or the game registry in general.
+/// The data representation of a placeable item in areas such as the inventory(as an ID) or the game registry in general.
 /// </summary>
 [GlobalClass]
 public partial class PlaceableItemData : ItemData

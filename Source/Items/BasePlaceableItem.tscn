@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brra32kqxyt3m"]
 
-[ext_resource type="Script" uid="uid://dlgpemynsx233" path="res://Source/Items/PlacingItem.cs" id="1_wv8dl"]
+[ext_resource type="Script" uid="uid://dlgpemynsx233" path="res://Source/Items/PlaceableItem.cs" id="1_wv8dl"]
 [ext_resource type="Material" uid="uid://b8qe5ox5smlkp" path="res://Assets/Materials/Preview.tres" id="2_a2mfg"]
 [ext_resource type="Script" uid="uid://rr01jacsxsuk" path="res://Source/Items/PreviewCollider.cs" id="3_a2mfg"]
 
@@ -10,7 +10,7 @@ material = ExtResource("2_a2mfg")
 [sub_resource type="BoxShape3D" id="BoxShape3D_pcbtr"]
 size = Vector3(0.95, 0.95, 0.95)
 
-[node name="BasePlacingItem" type="Node3D" unique_id=1913946057 node_paths=PackedStringArray("_materialOverrideMeshes", "_previewMesh", "_previewCollider")]
+[node name="BasePlaceableItem" type="Node3D" unique_id=1913946057 node_paths=PackedStringArray("_materialOverrideMeshes", "_previewMesh", "_previewCollider")]
 script = ExtResource("1_wv8dl")
 _materialOverrideMeshes = []
 _previewMesh = NodePath("PreviewMesh")
