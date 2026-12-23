@@ -5,7 +5,7 @@
 ## Gameplay aspects
 
 - [x] - **Fix entity placement sounds:** Decouple audio from block instantiation so joining players don't get their ears abused by all existing world blocks play placement sounds when loading.
-  - [ ] - Note: sound still need to be synced via network\*
+  - [x] - Note: sound still need to be synced via network\*
   - [x] - **Split RGBall into individual dyes:** Replace the monolithic RGBall item with individual color items (e.g., "Red Paint Bucket", "Magenta Paint Bucket").
     - Note: The individual dyes should not be new scripts, they should be different item resources for each color sharing the same base.
   - [x] - **Helper for registering dyes:** It would also be nice to add a custom way to add dyes via `GameRegistries` so each dye would receive their respective items, procedurally generated textures and colors.
@@ -15,8 +15,8 @@
   - [x] - **Hotbar:** Acts as a "bookmarks" system referencing inventory slots rather than a fixed grid.
   - [x] - **UI/UX:** Grocery-list layout (1x32) or spreadsheet layout (4x8) with built-in sorting (Name, ID, Quantity). Mobile-friendly.
   - [x] - **Creative Mode:** Add a item picker menu to select any item from the registry and inject it into the inventory. Works similarly to that old minecraft too many items mod.
-  - [ ] - Make some stackable items consumable (like building blocks and paint buckets)
-  - [ ] - Make the inventory UI look nicer.
+  - [ ] - Make some stackable items consumable (like building blocks and paint bubbles)
+  - [ ] - Make the inventory UI look nicer and more user friendly.
 
 ---
 
@@ -47,6 +47,7 @@
 
 - [ ] - Finish the settings menu.
   - [x] - Controls
+    - [ ] - Add a way to change keybinds
   - [x] - Graphics
   - [ ] - Audio
 

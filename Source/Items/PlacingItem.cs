@@ -86,8 +86,11 @@ public partial class PlacingItem : BaseItem
 
 	private void PlayPlacingSound(Vector3 placementPosition)
 	{
+		if (_itemData.PlacementSound == null) return;
+
 		// When building logic places an object:
-		WorldAudioManager.Instance.PlaySoundAt(((PlaceableItemData)itemData).PlacementSound, placementPosition);
+		string soundId = SoundRegistryManager.GetPlacementSoundId(_itemData.ItemId);
+		WorldAudioManager.Instance.BroadcastSoundAt(soundId, placementPosition);
 	}
 
 	private Vector3 GetSnappedPosition(Vector3 collisionPoint, Vector3 collisionNormal, bool hasGrid)

@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using NullGarel.Sandboxnator.Audio;
 using NullGarel.Sandboxnator.Commands;
 using NullGarel.Sandboxnator.Item;
 using NullGarel.Sandboxnator.Settings;
@@ -26,6 +27,7 @@ public partial class GameRegistries : Singleton<GameRegistries>
     public Registry<ChatCommand> CommandRegistry { get; set; } = new();
     public Registry<PackedScene> PlaceableRegistry { get; set; } = new();
     public Registry<DyeItemData> DyeRegistry { get; set; } = new();
+    public Registry<AudioStream> SoundRegistry { get; set; } = new();
 
     //ingame settings
     private GameSettingsData _settingsData = new();
@@ -97,6 +99,8 @@ public partial class GameRegistries : Singleton<GameRegistries>
         playerFaceRegistryManager.Register();
         DyeRegistryManager dyeRegistryManager = new();
         dyeRegistryManager.Register();
+        SoundRegistryManager soundRegistryManager = new();
+        soundRegistryManager.Register();
     }
 
     /// <summary>
